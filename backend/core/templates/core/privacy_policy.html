@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy | Edtech Hub Uganda</title>
+  <link rel="icon" type="image/png" href="{% static 'core/images/edtech-hub-logo-mark.png' %}">
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}">
+  <link rel="stylesheet" href="{% static 'core/privacy.css' %}">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-content">
+      <a href="{% url 'home' %}" class="logo">
+        <span class="logo-icon"><img src="{% static 'core/images/edtech-hub-logo-mark.png' %}" alt=""></span>
+        <span class="logo-text">Edtech Hub Uganda</span>
+      </a>
+    </div>
+  </header>
+  <main class="container privacy-main">
+    <header class="privacy-intro">
+      <a class="privacy-back" href="{% url 'home' %}">← Back to home</a>
+      <h1>Privacy Policy</h1>
+    </header>
+    <div class="privacy-content">
+      <section class="privacy-section">
+        <h2>Newsletter sign-ups</h2>
+        <p>When you sign up for our newsletter, Edtech Hub Uganda stores the email address you submit for updates.</p>
+      </section>
+      <section class="privacy-section">
+        <h2>Child safeguarding and protection</h2>
+        <a class="privacy-document" href="{% static 'core/Child_Safeguarding_and_Protection_Policy.pdf' %}">
+          Child Safeguarding and Protection Policy (PDF) <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <p>&copy; {% now 'Y' %} Edtech Hub Uganda.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,387 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="{% static 'core/images/edtech-hub-logo-mark.png' %}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Products | Edtech Hub Uganda</title>
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}?v=white-buttons" />
+  <link rel="stylesheet" href="{% static 'core/products.css' %}?v=featured-product-links" />
+</head>
+<body>
+  <div class="page-shell content-page products-page">
+    <header class="site-header">
+      <div class="container">
+        <div class="header-content">
+          <a href="/" class="logo" aria-label="Edtech Hub Uganda home">
+            <span class="logo-icon"><img src="{% static 'core/images/edtech-hub-logo-mark.png' %}" alt="" /></span>
+            <span class="logo-text">Edtech Hub Uganda</span>
+          </a>
+          <nav class="site-nav" aria-label="Primary navigation">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/solutions">Solutions</a>
+            <a href="{% url 'products' %}" aria-current="page">Products</a>
+            <a href="{% url 'home' %}#newsletter">Newsletter</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <main class="products-main">
+      <section class="products-hero">
+        <div class="products-hero-copy">
+          <span class="section-kicker">Product suite</span>
+          <h1>Education platforms for modern Ugandan schools.</h1>
+          <p>Explore websites, e-commerce platforms, virtual learning systems, school IT support, learning devices, early childhood digital content, and skills training built for education institutions.</p>
+          <div class="hero-actions">
+            <a href="#featured-products" class="button secondary">Explore Products</a>
+            <a href="#all-products" class="button primary">View Products & Services</a>
+          </div>
+        </div>
+        <div class="product-suite-showcase" aria-label="Edtech Hub Uganda product and service categories">
+          <article>
+            <strong>Websites & Platforms</strong>
+            <p>School websites, e-commerce, cloud migration, data systems, and fundraising platforms.</p>
+          </article>
+          <article>
+            <strong>Devices & Internet</strong>
+            <p>Tablets, computer bundles, offline learning kits, digital libraries, and school connectivity.</p>
+          </article>
+          <article>
+            <strong>Technical Support</strong>
+            <p>On-site support, networks, cybersecurity, device configuration, and digital classrooms.</p>
+          </article>
+          <article>
+            <strong>Content & Training</strong>
+            <p>Early childhood apps, storybooks, games, multimedia content, and IT skills development.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="featured-products" id="featured-products" aria-labelledby="featured-products-title">
+        <h2 id="featured-products-title">Featured products</h2>
+        <div class="featured-product-grid">
+          <article class="featured-product-card">
+            <h3>Tr. Ade</h3>
+            <a href="https://ade.edtechub.org/" class="button primary">Open Tr. Ade <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="featured-product-card">
+            <h3>ED ClassMonitor</h3>
+            <p>Classroom monitoring and reporting for primary and secondary schools.</p>
+            <a href="https://classmonitor.edtechub.org/" class="button primary">Open ED ClassMonitor <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="featured-product-card">
+            <h3>Gronera</h3>
+            <a href="https://gronera.com/" class="button primary">Open Gronera <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>
+
+      <section class="flagship-product" id="ed-classmonitor">
+        <div class="flagship-copy">
+          <span class="section-kicker">Flagship product</span>
+          <h2>ED ClassMonitor</h2>
+          <p class="lead">A classroom intelligence platform for primary and secondary schools, covering attendance, lesson progress, learner engagement, behavior notes, parent communication, and school leadership reporting.</p>
+          <div class="hero-actions">
+            <a href="https://classmonitor.edtechub.org/" class="button primary">Open product site</a>
+          </div>
+        </div>
+
+        <div class="product-subgrid">
+          <article>
+            <h3>Key features</h3>
+            <div class="comparison-table">
+              <div><span>Attendance</span><strong>Real-time</strong></div>
+              <div><span>Parent updates</span><strong>Built in</strong></div>
+              <div><span>Leadership reports</span><strong>Automated</strong></div>
+              <div><span>Offline capture</span><strong>Supported</strong></div>
+            </div>
+          </article>
+          <article>
+            <h3>Benefits</h3>
+            <ul class="check-list">
+              <li>Teachers spend less time compiling class records.</li>
+              <li>School leaders see risks before they become term-end surprises.</li>
+              <li>Parents receive clearer updates about learner progress.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="testimonial-faq-grid">
+          <article class="testimonial-card">
+            <h3>One dashboard for classroom records</h3>
+            <p>Designed to help teachers track attendance, participation, progress, and follow-up needs from one practical dashboard.</p>
+          </article>
+          <article class="faq-card">
+            <h3>FAQ</h3>
+            <details open>
+              <summary>Can teachers use it on phones?</summary>
+              <p>Yes. The workflow is designed for phone, laptop, and desktop use.</p>
+            </details>
+            <details>
+              <summary>Does it support offline use?</summary>
+              <p>Core classroom records can be captured offline and synced later.</p>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section class="all-products" id="all-products">
+        <div class="section-heading">
+          <span class="section-kicker">Products & Services</span>
+          <h2>Digital products, services, devices, and training for education institutions.</h2>
+          <p>Edtech Hub Uganda supports schools with affordable web platforms, learning devices, technical support, early childhood digital content, and practical IT skills development.</p>
+        </div>
+
+        <div class="catalogue-visual-grid" aria-label="Product and service overview">
+          <article>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="13" rx="2"></rect><path d="M7 9h10M7 13h6M9 21h6"></path></svg>
+            <strong>Platforms</strong>
+            <span>Websites, e-commerce, cloud systems</span>
+          </article>
+          <article>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"></rect><path d="M10 17h4M9 7h6"></path></svg>
+            <strong>Devices</strong>
+            <span>Tablets, computers, offline kits</span>
+          </article>
+          <article>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-2.8 7.4-7 9-4.2-1.6-7-4.5-7-9V7l7-4Z"></path><path d="M9 12l2 2 4-4"></path></svg>
+            <strong>Support</strong>
+            <span>Networks, cybersecurity, IT help</span>
+          </article>
+          <article>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 19V6.5A2.5 2.5 0 0 1 6.5 4H20v15H6.5A2.5 2.5 0 0 1 4 16.5"></path><path d="M8 8h8M8 12h5"></path></svg>
+            <strong>Learning</strong>
+            <span>Apps, storybooks, IT training</span>
+          </article>
+        </div>
+
+        <div class="service-categories">
+          <article class="service-category">
+            <div class="service-category-header">
+              <span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"></rect><path d="M8 21h8M12 17v4M7 9h5M7 13h8"></path></svg></span>
+              <div>
+                <span class="section-kicker">Freelance and Project-Based Services</span>
+                <h3>Custom digital platforms and school transformation projects.</h3>
+              </div>
+            </div>
+            <div class="service-list">
+              <article><strong>Custom Website Design</strong><p>Offer affordable custom website design services for educational institutions, helping them establish an online presence to reach a wider audience.</p></article>
+              <article><strong>E-Commerce Platform Development for Schools</strong><p>Develop e-commerce platforms for schools to sell educational products like uniforms, books, and school supplies, providing a new revenue stream for schools.</p></article>
+              <article><strong>School Branding and Marketing Services</strong><p>Provide branding and marketing services to schools, helping them create a strong digital identity to attract students and improve visibility.</p></article>
+              <article><strong>Mobile App Development</strong><p>Work with educational institutions to develop mobile apps focused on education, community engagement, and awareness campaigns tailored to their mission and audience. School management systems, and report generating systems.</p></article>
+              <article><strong>Cloud Migration Services</strong><p>Assist schools in migrating their records, data, and learning platforms to the cloud, ensuring easy access and secure storage.</p></article>
+              <article><strong>Localized eLearning Solutions for Rural Areas</strong><p>Provide tailored eLearning solutions for rural communities, focusing on local languages and the specific educational needs of the region.</p></article>
+              <article><strong>Fundraising Platform Development for Schools</strong><p>Build platforms that allow schools to raise funds online through donations, grants, and crowdfunding efforts, helping them finance new projects and programs.</p></article>
+              <article><strong>Digital Training Materials for Teachers</strong><p>Develop digital training materials for teachers, helping them transition to digital classrooms and incorporate technology into their teaching practices.</p></article>
+              <article><strong>Virtual Learning Platform Development</strong><p>Create virtual learning platforms that allow teachers to hold online classes, manage student participation, and deliver lessons remotely.</p></article>
+              <article><strong>Data Management Solutions for Schools</strong><p>Offer data management solutions for schools to organize and secure student records, attendance, grading, and communications.</p></article>
+            </div>
+          </article>
+
+          <article class="service-category">
+            <div class="service-category-header">
+              <span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2"></rect><path d="M10 17h4M9 7h6"></path><path d="M3 8h2M19 8h2M3 16h2M19 16h2"></path></svg></span>
+              <div>
+                <span class="section-kicker">Affordable Internet Access & Educational Electronics Supply</span>
+                <h3>Devices, access models, and learning infrastructure for underserved schools.</h3>
+              </div>
+            </div>
+            <div class="service-list">
+              <article><strong>Mobile Learning Centers</strong><p>Develop mobile learning centers that travel to rural areas, equipped with tablets, laptops, and educational software to provide digital learning opportunities.</p></article>
+              <article><strong>Low-Cost Tablets</strong><p>Provide low-cost tablets that come pre-installed with educational apps and digital content, enabling students to learn even in areas with limited resources.</p></article>
+              <article><strong>Educational Computer Bundles</strong><p>Offer affordable computer bundles pre-installed with educational software and tools, making technology accessible to students from all backgrounds.</p></article>
+              <article><strong>Interactive Learning Devices</strong><p>Provide smart devices designed specifically for young learners, featuring kid-friendly interfaces and durable designs.</p></article>
+              <article><strong>Offline Digital Learning Kits</strong><p>Create offline digital learning kits that come pre-loaded with educational content, making it possible for children in remote areas to access learning materials without needing internet access.</p></article>
+              <article><strong>Digital Libraries for Rural Areas</strong><p>Set up digital libraries in rural areas with servers that host pre-loaded educational content, providing students access to a wide range of learning materials.</p></article>
+              <article><strong>Partnerships for Low-Cost Internet in Schools</strong><p>Partner with internet service providers to offer schools affordable internet packages, ensuring that even low-budget schools can afford internet access.</p></article>
+              <article><strong>Learning Devices for Children with Disabilities</strong><p>Offer devices tailored for children with disabilities, equipped with assistive technology and accessible educational apps.</p></article>
+              <article><strong>Mobile Learning Apps for Rural Areas</strong><p>Develop mobile learning apps that are designed for offline use, allowing children in rural areas to access educational content even without a stable internet connection.</p></article>
+              <article><strong>Portable Solar-Powered Learning Devices</strong><p>Provide solar-powered learning devices to children in areas without electricity, enabling them to access digital learning content.</p></article>
+              <article><strong>Community Learning Hubs</strong><p>Establish community learning hubs where children can gather to access digital content, collaborate on schoolwork, and receive tutoring.</p></article>
+              <article><strong>Interactive Whiteboards for Schools</strong><p>Provide affordable interactive whiteboards to schools, helping them modernize classrooms and make learning more engaging through smart technology.</p></article>
+            </div>
+          </article>
+
+          <article class="service-category">
+            <div class="service-category-header">
+              <span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.5-2.8 7.4-7 9-4.2-1.6-7-4.5-7-9V7l7-4Z"></path><path d="M9 13l2 2 4-5"></path></svg></span>
+              <div>
+                <span class="section-kicker">Technical Support for Schools</span>
+                <h3>Reliable school IT support, network setup, cybersecurity, and digital classroom operations.</h3>
+              </div>
+            </div>
+            <div class="service-list">
+              <article><strong>On-Site IT Support</strong><p>Offering dedicated on-site technical support to handle hardware failures, software malfunctions, and network issues, ensuring schools have continuous digital learning access.</p></article>
+              <article><strong>Remote IT Support</strong><p>Provide remote support services for schools, resolving technical issues via phone or online without needing on-site visits.</p></article>
+              <article><strong>School Network Setup</strong><p>Offer professional network setup services for schools, installing Wi-Fi, securing network systems, and configuring access points to ensure stable internet access for students and staff.</p></article>
+              <article><strong>Cloud-Based Storage Solutions</strong><p>Provide cloud-based solutions for securely storing school data, student records, and digital learning materials with easy access from any device.</p></article>
+              <article><strong>Device Configuration Services</strong><p>Prepare and configure learning devices like tablets and computers, ensuring they are pre-loaded with appropriate software and apps tailored to the school's curriculum.</p></article>
+              <article><strong>Interactive Whiteboard Installation</strong><p>Install and maintain interactive whiteboards in classrooms, enabling teachers to use digital tools to enhance lessons and encourage student participation.</p></article>
+              <article><strong>School Management Systems</strong><p>Develop and customize school management systems that handle student enrollment, grade tracking, attendance, and communication between teachers, students, and parents.</p></article>
+              <article><strong>eLearning Platform Customization</strong><p>Customize eLearning platforms like Moodle to fit the specific needs of schools, integrating features like assignments, assessments, and digital classrooms.</p></article>
+              <article><strong>Cybersecurity Audits</strong><p>Conduct thorough cybersecurity audits to ensure schools' digital environments are secure from threats like hacking, malware, and data breaches.</p></article>
+              <article><strong>School Digital Transformation Consulting</strong><p>Provide consulting services to help schools transition to digital platforms for teaching, learning, and administration with strategies for successful implementation.</p></article>
+              <article><strong>Hardware Maintenance Services</strong><p>Offer regular maintenance services for school computers, tablets, and other tech equipment to ensure optimal performance and avoid downtime during the school year.</p></article>
+              <article><strong>Interactive Classroom Technology</strong><p>Assist schools in integrating digital technology into the classroom, providing technical support and training for teachers to use interactive tools like smartboards and tablets.</p></article>
+              <article><strong>Remote Classroom Support</strong><p>Provide the infrastructure and technical support to run remote classrooms, enabling teachers to deliver lessons and manage students from a distance.</p></article>
+              <article><strong>Internet Connectivity Consulting</strong><p>Advise schools on affordable and sustainable internet solutions, helping them select providers, technologies, and plans that fit their needs and budgets.</p></article>
+            </div>
+          </article>
+
+          <article class="service-category">
+            <div class="service-category-header">
+              <span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V6.5A2.5 2.5 0 0 1 6.5 4H20v15H6.5A2.5 2.5 0 0 1 4 16.5Z"></path><path d="M8 8h8M8 12h5"></path><path d="M17 13l3 2-3 2v-4Z"></path></svg></span>
+              <div>
+                <span class="section-kicker">Digital Content Creation for Early Childhood Development</span>
+                <h3>Interactive apps, storybooks, games, and learning tools for young learners.</h3>
+              </div>
+            </div>
+            <div class="service-list compact">
+              <article><strong>Interactive Storybook Development</strong><p>We develop interactive digital storybooks that enhance children's reading experiences with clickable elements, animations, and audio narration.</p></article>
+              <article><strong>Language Learning Apps</strong><p>Interactive lessons, games, and quizzes for English, local languages such as Swahili, Luganda, Acholi, and popular foreign languages.</p></article>
+              <article><strong>Mathematics Learning Games</strong><p>Math apps that teach foundational numeracy through engaging and interactive games.</p></article>
+              <article><strong>Science Exploration Apps</strong><p>Apps that introduce basic science concepts using animations, videos, and virtual experiments.</p></article>
+              <article><strong>Art & Creativity Apps</strong><p>Digital drawing, painting, and creativity platforms that foster creative thinking.</p></article>
+              <article><strong>Alphabet Learning Games</strong><p>Interactive games focused on letter recognition, phonics, and early literacy.</p></article>
+              <article><strong>Digital Flashcards for Learning</strong><p>Customizable flashcards for math, science, and language learning.</p></article>
+              <article><strong>Animated Learning Videos</strong><p>Educational cartoons and explainer videos for math, science, and social skills.</p></article>
+              <article><strong>Social Skills Development Apps</strong><p>Apps that teach empathy, cooperation, and recognizing social cues.</p></article>
+              <article><strong>Cognitive Skill-Building Apps</strong><p>Problem-solving games, memory challenges, and critical thinking puzzles.</p></article>
+              <article><strong>Digital Music and Rhythm Learning Tools</strong><p>Interactive apps that teach children music basics, rhythm, and melody through fun, hands-on experiences with virtual instruments.</p></article>
+              <article><strong>Geography Learning Apps</strong><p>Geography apps that use interactive maps to teach children about countries, capitals, and landmarks.</p></article>
+              <article><strong>Phonics Learning Tools</strong><p>Interactive tools focused on teaching reading skills through sound-to-letter relationships, lessons, and games.</p></article>
+              <article><strong>STEM Learning Apps</strong><p>Hands-on activities and simulations in science, technology, engineering, and math.</p></article>
+              <article><strong>Multilingual Story Apps</strong><p>Digital storybooks in several languages, giving children the opportunity to read and listen in their native language and others.</p></article>
+              <article><strong>Digital Math Flashcards</strong><p>Interactive flashcards for practicing addition, subtraction, multiplication, and division.</p></article>
+              <article><strong>Interactive Puzzle Games</strong><p>Puzzle games that foster critical thinking, problem-solving skills, and cognitive abilities.</p></article>
+              <article><strong>Early Literacy Apps</strong><p>Apps designed to develop early reading skills through interactive storytelling, phonics, and vocabulary-building games.</p></article>
+              <article><strong>Interactive Health & Hygiene Apps</strong><p>Apps that teach personal care such as brushing teeth, washing hands, and eating healthily through interactive lessons.</p></article>
+              <article><strong>Cultural Learning Apps</strong><p>Interactive lessons and stories that teach children about cultural heritage, traditions, and history.</p></article>
+              <article><strong>Emotion Recognition and Management Apps</strong><p>Apps that help children recognize and manage emotions, build emotional intelligence, and develop coping skills.</p></article>
+              <article><strong>Interactive Environmental Education Tools</strong><p>Tools that teach environmental sustainability, wildlife conservation, and protection of natural resources through games and activities.</p></article>
+              <article><strong>Visual Learning Tools for Art & Design</strong><p>Tools that combine art and learning, allowing children to explore creativity while learning other subjects.</p></article>
+              <article><strong>Problem-Solving Games</strong><p>Games that help children develop critical thinking and analytical skills through puzzles and challenges.</p></article>
+              <article><strong>Life Skills Learning Apps</strong><p>Interactive scenarios that teach safety, responsibility, and independence.</p></article>
+            </div>
+          </article>
+
+          <article class="service-category">
+            <div class="service-category-header">
+              <span class="category-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3"></path><path d="M14 5l-4 14"></path><path d="M5 20h14"></path></svg></span>
+              <div>
+                <span class="section-kicker">IT Skills Development</span>
+                <h3>Practical technology training for learners, youth, and school support teams.</h3>
+              </div>
+            </div>
+            <div class="service-list">
+              <article><strong>App Development Training</strong><p>Learn to develop apps designed for early learners focusing on interactive educational features such as games, quizzes, and storytelling.</p></article>
+              <article><strong>Web Development Training</strong><p>Learn to build functional websites and e-learning portals for schools, including user accounts, secure access, and hosting learning resources.</p></article>
+              <article><strong>Multimedia Content Creation Courses</strong><p>Participants learn to create videos, interactive flashcards, animations, tutorials, and other multimedia materials for education.</p></article>
+              <article><strong>Educational Game Design Training</strong><p>Training focused on creating educational games that enhance literacy, numeracy, and cognitive skills.</p></article>
+              <article><strong>Digital Marketing and SEO Training</strong><p>Skills in SEO and social media strategies to promote educational apps, games, and platforms.</p></article>
+              <article><strong>Graphic Design Courses</strong><p>Training for creating visually appealing educational graphics for e-books, apps, and online courses.</p></article>
+              <article><strong>IT Support Technician Training</strong><p>Preparation for troubleshooting school and business IT infrastructure.</p></article>
+              <article><strong>Cybersecurity Training</strong><p>Training on securing school networks from cyber threats and safeguarding student data.</p></article>
+              <article><strong>Network Installation Training</strong><p>Covers installation, configuration, and troubleshooting of school networks, Wi-Fi, and internal systems.</p></article>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="book-demo-section" id="book-demo">
+        <div>
+          <span class="section-kicker">Book Demo</span>
+          <h2>See the product suite in action.</h2>
+          <p>Choose ED ClassMonitor as your flagship demo, or ask for a walkthrough of the full product suite.</p>
+        </div>
+        <a href="https://classmonitor.edtechub.org/" class="button primary">Book Demo</a>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; {% now 'Y' %} Edtech Hub Uganda. Bridging the digital divide.</p>
+      <p><a href="{% url 'privacy_policy' %}" style="color: inherit; text-decoration: underline;">Privacy Policy</a></p>
+    </footer>
+  </div>
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const iconPaths = {
+        app: '<rect x="7" y="3" width="10" height="18" rx="2"></rect><path d="M10 17h4M10 7h4"></path>',
+        art: '<path d="M12 3a9 9 0 0 0 0 18h1.5a2 2 0 0 0 1.5-3.3 1.4 1.4 0 0 1 1-2.4H18a4 4 0 0 0 4-4.2A8.9 8.9 0 0 0 12 3Z"></path><circle cx="7.5" cy="10" r=".8"></circle><circle cx="11" cy="7.5" r=".8"></circle><circle cx="15" cy="8.5" r=".8"></circle>',
+        board: '<rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4M8 9h8M8 12h5"></path>',
+        book: '<path d="M4 19V6.5A2.5 2.5 0 0 1 6.5 4H20v15H6.5A2.5 2.5 0 0 1 4 16.5Z"></path><path d="M8 8h8M8 12h5"></path>',
+        brain: '<path d="M9 4a3 3 0 0 0-3 3v1a3 3 0 0 0 0 6v1a3 3 0 0 0 5.5 1.7"></path><path d="M15 4a3 3 0 0 1 3 3v1a3 3 0 0 1 0 6v1a3 3 0 0 1-5.5 1.7"></path><path d="M12 5v14"></path>',
+        cloud: '<path d="M17.5 18H8a4 4 0 1 1 .8-7.9A5.5 5.5 0 0 1 19 12.5 2.8 2.8 0 0 1 17.5 18Z"></path><path d="M12 13v5M9.5 15.5 12 13l2.5 2.5"></path>',
+        code: '<path d="M8 9l-4 3 4 3M16 9l4 3-4 3"></path><path d="M14 5l-4 14"></path>',
+        data: '<ellipse cx="12" cy="5" rx="7" ry="3"></ellipse><path d="M5 5v6c0 1.7 3.1 3 7 3s7-1.3 7-3V5"></path><path d="M5 11v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"></path>',
+        ecommerce: '<path d="M6 6h15l-2 8H8L6 6Z"></path><path d="M6 6 5 3H2"></path><circle cx="9" cy="20" r="1.5"></circle><circle cx="18" cy="20" r="1.5"></circle>',
+        film: '<rect x="4" y="5" width="16" height="14" rx="2"></rect><path d="M8 5v14M16 5v14M4 9h16M4 15h16"></path>',
+        globe: '<circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path>',
+        heart: '<path d="M20.8 8.6a5.3 5.3 0 0 0-8.8-4 5.3 5.3 0 0 0-8.8 4c0 5.4 8.8 10.4 8.8 10.4s8.8-5 8.8-10.4Z"></path>',
+        language: '<path d="M4 5h9M9 3v2M5 11c3.8-1 6.2-3 7-6"></path><path d="M7 8c1 1.6 2.2 2.7 4 3.5"></path><path d="M13 21l4-10 4 10M14.5 17h5"></path>',
+        lightbulb: '<path d="M9 18h6M10 22h4"></path><path d="M8.5 14.5A6 6 0 1 1 15.5 14.5c-.9.6-1.5 1.7-1.5 2.5h-4c0-.8-.6-1.9-1.5-2.5Z"></path>',
+        map: '<path d="M9 18 3 21V6l6-3 6 3 6-3v15l-6 3-6-3Z"></path><path d="M9 3v15M15 6v15"></path>',
+        math: '<path d="M4 7h6M7 4v6M14 6h6M14 12h6M14 18h6M4 16l6 6M10 16l-6 6"></path>',
+        music: '<path d="M9 18V5l10-2v13"></path><circle cx="7" cy="18" r="2"></circle><circle cx="17" cy="16" r="2"></circle>',
+        network: '<circle cx="12" cy="5" r="2"></circle><circle cx="5" cy="19" r="2"></circle><circle cx="19" cy="19" r="2"></circle><path d="M12 7v4M7 18l4-6M17 18l-4-6"></path>',
+        palette: '<path d="M4 16c0-6.1 4.8-11 10.5-11A6.5 6.5 0 0 1 21 11.5c0 2.2-1.8 3.5-4 3.5h-1.4a1.6 1.6 0 0 0-1.1 2.7A2 2 0 0 1 13 21C8 21 4 19 4 16Z"></path>',
+        play: '<circle cx="12" cy="12" r="9"></circle><path d="M10 8.5v7l6-3.5-6-3.5Z"></path>',
+        puzzle: '<path d="M9 3h6v4a2 2 0 1 0 0 4v4h-4a2 2 0 1 1-4 0H3V9h4a2 2 0 1 0 0-4h2V3Z"></path>',
+        search: '<circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path>',
+        shield: '<path d="M12 3l7 4v5c0 4.5-2.8 7.4-7 9-4.2-1.6-7-4.5-7-9V7l7-4Z"></path><path d="M9 12l2 2 4-4"></path>',
+        solar: '<circle cx="12" cy="8" r="3"></circle><path d="M12 1v2M12 13v2M4.9 3.9l1.4 1.4M17.7 16.7l1.4 1.4M2 8h2M20 8h2M4 21h16l-2-6H6l-2 6Z"></path>',
+        tools: '<path d="M14.7 6.3a4 4 0 0 0 4.9 4.9l-7.9 7.9a2 2 0 0 1-2.8-2.8l7.9-7.9Z"></path><path d="M5 5l4 4"></path>',
+        wifi: '<path d="M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"></path><path d="M12 20h.01"></path>'
+      };
+
+      const pickIcon = (title) => {
+        const text = title.toLowerCase();
+        if (text.includes('e-commerce') || text.includes('marketplace')) return 'ecommerce';
+        if (text.includes('website') || text.includes('web development')) return 'code';
+        if (text.includes('branding') || text.includes('marketing') || text.includes('seo')) return 'search';
+        if (text.includes('mobile app') || text.includes('app development') || text.includes('apps')) return 'app';
+        if (text.includes('cloud')) return 'cloud';
+        if (text.includes('local') || text.includes('language') || text.includes('multilingual')) return 'language';
+        if (text.includes('fundraising')) return 'heart';
+        if (text.includes('training') || text.includes('teacher')) return 'book';
+        if (text.includes('virtual') || text.includes('elearning')) return 'play';
+        if (text.includes('data') || text.includes('management system')) return 'data';
+        if (text.includes('learning centers') || text.includes('community learning')) return 'globe';
+        if (text.includes('tablet') || text.includes('device') || text.includes('computer')) return 'app';
+        if (text.includes('offline') || text.includes('digital libraries') || text.includes('flashcards')) return 'book';
+        if (text.includes('internet') || text.includes('network') || text.includes('wi-fi')) return 'wifi';
+        if (text.includes('disabilities') || text.includes('health') || text.includes('emotion')) return 'heart';
+        if (text.includes('solar')) return 'solar';
+        if (text.includes('whiteboard') || text.includes('classroom')) return 'board';
+        if (text.includes('support') || text.includes('maintenance') || text.includes('configuration')) return 'tools';
+        if (text.includes('cybersecurity')) return 'shield';
+        if (text.includes('story') || text.includes('literacy') || text.includes('phonics') || text.includes('alphabet') || text.includes('reading')) return 'book';
+        if (text.includes('math') || text.includes('arithmetic') || text.includes('numeracy')) return 'math';
+        if (text.includes('science') || text.includes('stem')) return 'lightbulb';
+        if (text.includes('art') || text.includes('graphic') || text.includes('design')) return 'palette';
+        if (text.includes('animated') || text.includes('video') || text.includes('multimedia')) return 'film';
+        if (text.includes('social') || text.includes('life skills')) return 'heart';
+        if (text.includes('cognitive') || text.includes('problem') || text.includes('puzzle') || text.includes('game')) return 'puzzle';
+        if (text.includes('music')) return 'music';
+        if (text.includes('geography') || text.includes('cultural') || text.includes('environmental')) return 'map';
+        return 'lightbulb';
+      };
+
+      document.querySelectorAll('.products-page .service-list article').forEach((card) => {
+        if (card.querySelector('.service-svg-icon')) return;
+        const title = card.querySelector('strong')?.textContent || '';
+        const iconName = pickIcon(title);
+        const icon = document.createElement('span');
+        icon.className = 'service-svg-icon';
+        icon.setAttribute('aria-hidden', 'true');
+        icon.innerHTML = '<svg viewBox="0 0 24 24">' + iconPaths[iconName] + '</svg>';
+        card.prepend(icon);
+      });
+    });
+  </script>
+  <script src="{% static 'core/scripts.js' %}?v=service-card-reveals"></script>
+</body>
+</html>

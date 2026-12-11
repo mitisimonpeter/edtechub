@@ -1,0 +1,76 @@
+.privacy-main {
+  position: relative;
+  max-width: 52rem;
+  padding-block: clamp(2.75rem, 7vw, 6rem);
+}
+
+.privacy-intro {
+  margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.privacy-back {
+  color: var(--teal);
+  font-size: .9375rem;
+  font-weight: 650;
+}
+
+.privacy-back:hover {
+  text-decoration: underline;
+}
+
+.privacy-intro h1 {
+  margin: .75rem 0 0;
+  font-size: clamp(2.5rem, 7vw, 4.75rem);
+  line-height: 1.05;
+  letter-spacing: -.055em;
+}
+
+.privacy-content {
+  border: 1px solid var(--line);
+  border-radius: 1.5rem;
+  background: var(--bg-soft);
+  box-shadow: var(--shadow);
+}
+
+.privacy-section {
+  padding: clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.privacy-section + .privacy-section {
+  border-top: 1px solid var(--line);
+}
+
+.privacy-section h2 {
+  margin: 0 0 .75rem;
+  font-size: clamp(1.25rem, 3vw, 1.65rem);
+  letter-spacing: -.02em;
+}
+
+.privacy-section p {
+  max-width: 60ch;
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.privacy-document {
+  display: inline-flex;
+  align-items: center;
+  gap: .75rem;
+  padding: .875rem 1rem;
+  border: 1px solid var(--teal);
+  border-radius: .75rem;
+  background: rgba(33, 199, 183, .09);
+  color: #a7f3e9;
+  font-weight: 650;
+  line-height: 1.45;
+}
+
+.privacy-document:hover {
+  background: rgba(33, 199, 183, .2);
+}
+
+.privacy-main a:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 4px;
+}

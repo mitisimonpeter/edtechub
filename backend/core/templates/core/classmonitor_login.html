@@ -1,0 +1,40 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="{% static 'core/images/edtech-hub-logo-mark.png' %}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | ED ClassMonitor</title>
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}?v=white-buttons" />
+  <link rel="stylesheet" href="{% static 'core/classmonitor.css' %}" />
+</head>
+<body>
+  <main class="cm-login-page">
+    <section class="cm-login-visual">
+      <a href="/products/ed-classmonitor/" class="cm-brand"><span>CM</span><strong>ED ClassMonitor</strong></a>
+      <h1>Welcome back to your school command center.</h1>
+      <p>Monitor classroom activity, learner progress, and operational risks from one professional dashboard.</p>
+      <div class="login-preview-card">
+        <span>Today</span>
+        <strong>96% attendance</strong>
+        <div><i></i><i></i><i></i><i></i></div>
+      </div>
+    </section>
+    <section class="login-card">
+      <span class="section-kicker">Secure login</span>
+      <h2>Sign in</h2>
+      <form>
+        <label>Email address<input type="email" placeholder="admin@school.ac.ug" /></label>
+        <label>Password<input type="password" placeholder="Enter password" /></label>
+        <div class="login-options">
+          <label><input type="checkbox" /> Remember me</label>
+          <a href="#">Forgot password?</a>
+        </div>
+        <a href="/products/ed-classmonitor/dashboard/" class="button primary">Login to Dashboard</a>
+      </form>
+      <p>New to ClassMonitor? <a href="/#newsletter">Start Free Trial</a></p>
+    </section>
+  </main>
+</body>
+</html>

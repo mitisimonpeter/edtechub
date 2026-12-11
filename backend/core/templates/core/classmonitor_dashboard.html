@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/png" href="{% static 'core/images/edtech-hub-logo-mark.png' %}">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Preview | ED ClassMonitor</title>
+  <link rel="stylesheet" href="{% static 'core/styles.css' %}?v=white-buttons" />
+  <link rel="stylesheet" href="{% static 'core/classmonitor.css' %}" />
+</head>
+<body>
+  <main class="cm-app-shell">
+    <aside class="cm-sidebar">
+      <a href="/products/ed-classmonitor/" class="cm-brand"><span>CM</span><strong>ClassMonitor</strong></a>
+      <nav>
+        <a href="#">Overview</a>
+        <a href="#">Attendance</a>
+        <a href="#">Learners</a>
+        <a href="#">Lessons</a>
+        <a href="#">Reports</a>
+        <a href="#">Messages</a>
+      </nav>
+    </aside>
+    <section class="cm-dashboard-page">
+      <header class="dashboard-header">
+        <div>
+          <span class="section-kicker">Dashboard</span>
+          <h1>School overview</h1>
+        </div>
+        <a href="/products/ed-classmonitor/login/" class="button secondary">Logout</a>
+      </header>
+      <div class="dashboard-kpis">
+        <article><span>Attendance</span><strong>96%</strong><p>+4% from last week</p></article>
+        <article><span>Active learners</span><strong>1,248</strong><p>Across 42 classes</p></article>
+        <article><span>Open alerts</span><strong>18</strong><p>Needs follow-up</p></article>
+        <article><span>Lessons logged</span><strong>136</strong><p>This week</p></article>
+      </div>
+      <div class="dashboard-main-grid">
+        <article class="dashboard-chart">
+          <h2>Attendance trend</h2>
+          <div class="cm-chart large"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="dashboard-list">
+          <h2>Learner alerts</h2>
+          <div><span>Absence pattern</span><strong>Senior 2 East</strong></div>
+          <div><span>Performance drop</span><strong>Primary 6 Blue</strong></div>
+          <div><span>Parent follow-up</span><strong>Nursery Top</strong></div>
+        </article>
+      </div>
+      <div class="dashboard-table">
+        <h2>Class activity</h2>
+        <div><strong>Class</strong><strong>Teacher</strong><strong>Attendance</strong><strong>Status</strong></div>
+        <div><span>P5 Blue</span><span>Ms. Achen</span><span>98%</span><span>On track</span></div>
+        <div><span>S2 East</span><span>Mr. Kato</span><span>89%</span><span>Review</span></div>
+        <div><span>Nursery Top</span><span>Ms. Nambi</span><span>95%</span><span>On track</span></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
