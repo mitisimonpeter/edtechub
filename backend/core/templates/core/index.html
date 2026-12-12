@@ -252,32 +252,35 @@ Design Notes:
     }
 
     .metric-card {
-      position: relative;
-      overflow: hidden;
-      color: white;
+      padding: clamp(1.25rem, 3vw, 1.75rem);
+      border: 1px solid #2a3a50;
+      border-radius: 1rem;
+      background: #111f32;
     }
 
-    .metric-card::after {
-      content: "";
-      position: absolute;
-      inset: auto 1.25rem 1.25rem 1.25rem;
-      height: 2px;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #21c7b7, #f6b44b);
-      opacity: 0.62;
+    .metric-value {
+      display: block;
+      margin-bottom: .65rem;
+      color: #a7f3e9;
+      font-size: clamp(2.5rem, 5vw, 3.25rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
     }
 
-    .metric-card::before {
-      content: "";
-      position: absolute;
-      top: -4rem;
-      right: -3rem;
-      width: 9rem;
-      height: 9rem;
-      border-radius: 999px;
-      background: radial-gradient(circle, var(--accent, #21c7b7), transparent 70%);
-      opacity: 0.18;
-      filter: blur(2px);
+    .metric-card h2 {
+      margin: 0;
+      color: #f7fbff;
+      font-size: 1.125rem;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .metric-card p {
+      margin: .65rem 0 0;
+      color: #b9c6d8;
+      font-size: .9375rem;
+      line-height: 1.65;
     }
 
     .testimonial-card {
@@ -398,22 +401,19 @@ Design Notes:
       </div>
     </section>
 
-    <section aria-label="Company model highlights" class="border-y border-white/10 bg-white/[0.04]">
+    <section aria-label="Company model highlights">
       <div class="stagger mx-auto grid max-w-7xl gap-4 px-5 py-8 sm:px-8 md:grid-cols-3">
-        <article class="glass premium-card metric-card reveal rounded-3xl p-7 shadow-card transition hover:-translate-y-1" style="--i: 1; --accent: #21c7b7">
-          <strong class="block text-5xl font-black text-aqua">5</strong>
-          <span class="mt-2 block text-lg font-black text-white">Connected pillars</span>
-          <p class="mt-2 max-w-xs text-sm leading-6 text-white/66">Learning technology, youth skilling, connectivity, localized content, and school IT support.</p>
+        <article class="metric-card reveal" style="--i: 1">
+          <h2><span class="metric-value">5</span> Connected pillars</h2>
+          <p>Learning technology, youth skilling, connectivity, localized content, and school IT support.</p>
         </article>
-        <article class="glass premium-card metric-card reveal rounded-3xl p-7 shadow-card transition hover:-translate-y-1" style="--i: 2; --accent: #f6b44b">
-          <strong class="block text-5xl font-black text-sun">10+</strong>
-          <span class="mt-2 block text-lg font-black text-white">Innovation hubs target</span>
-          <p class="mt-2 max-w-xs text-sm leading-6 text-white/66">Our national expansion goal for the first five years of operation.</p>
+        <article class="metric-card reveal" style="--i: 2">
+          <h2><span class="metric-value">10+</span> Innovation hubs target</h2>
+          <p>Our national expansion goal for the first five years of operation.</p>
         </article>
-        <article class="glass premium-card metric-card reveal rounded-3xl p-7 shadow-card transition hover:-translate-y-1" style="--i: 3; --accent: #ffffff">
-          <strong class="block text-5xl font-black text-white">200+</strong>
-          <span class="mt-2 block text-lg font-black text-white">Schools target</span>
-          <p class="mt-2 max-w-xs text-sm leading-6 text-white/66">Our goal for AI-driven learning platform expansion during years one to five.</p>
+        <article class="metric-card reveal" style="--i: 3">
+          <h2><span class="metric-value">200+</span> Schools target</h2>
+          <p>Our goal for AI-driven learning platform expansion during years one to five.</p>
         </article>
       </div>
     </section>
@@ -477,17 +477,29 @@ Design Notes:
       </div>
       <div class="stagger mt-10 grid gap-5 md:grid-cols-3">
         <article class="glass premium-card reveal rounded-3xl p-7 transition hover:-translate-y-1 hover:border-aqua/50" style="--i: 1">
-          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-aqua text-lg font-black text-ink">AI</span>
+          <span class="grid h-12 w-12 place-items-center rounded-2xl border border-aqua/25 bg-aqua/10 text-aqua" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 5h5a4 4 0 0 1 4 4v12a4 4 0 0 0-4-4H3z M21 5h-5a4 4 0 0 0-4 4v12a4 4 0 0 1 4-4h5z" />
+            </svg>
+          </span>
           <h3 class="mt-6 text-2xl font-black">AI Tutoring</h3>
           <p class="mt-3 leading-7 text-white/70">Adaptive lesson paths and practice support that respond to each learner's progress.</p>
         </article>
         <article class="glass premium-card reveal rounded-3xl p-7 transition hover:-translate-y-1 hover:border-aqua/50" style="--i: 2">
-          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-sun text-lg font-black text-ink">TS</span>
+          <span class="grid h-12 w-12 place-items-center rounded-2xl border border-aqua/25 bg-aqua/10 text-aqua" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 4h18v12H3z M8 21l4-5 4 5 M7 12l3-3 2 2 4-4" />
+            </svg>
+          </span>
           <h3 class="mt-6 text-2xl font-black">Teacher Suite</h3>
           <p class="mt-3 leading-7 text-white/70">Classroom insights, assessment tools, and content support for better daily teaching.</p>
         </article>
         <article class="glass premium-card reveal rounded-3xl p-7 transition hover:-translate-y-1 hover:border-aqua/50" style="--i: 3">
-          <span class="grid h-12 w-12 place-items-center rounded-2xl bg-white text-lg font-black text-ink">YL</span>
+          <span class="grid h-12 w-12 place-items-center rounded-2xl border border-aqua/25 bg-aqua/10 text-aqua" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M8 17c0-3-3-3-3-7a7 7 0 1 1 14 0c0 4-3 4-3 7z M9 21h6 M12 17v-5m-2-2 2 2 2-2" />
+            </svg>
+          </span>
           <h3 class="mt-6 text-2xl font-black">Youth Labs</h3>
           <p class="mt-3 leading-7 text-white/70">Innovation spaces where students build useful technology for local challenges.</p>
         </article>
