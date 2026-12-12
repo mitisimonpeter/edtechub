@@ -976,6 +976,11 @@ summary {
   object-fit: contain;
 }
 
+.featured-product-logo .gronera-logo {
+  filter: drop-shadow(1px 0 0 #e2f6ff) drop-shadow(-1px 0 0 #e2f6ff)
+    drop-shadow(0 1px 0 #e2f6ff) drop-shadow(0 -1px 0 #e2f6ff);
+}
+
 .featured-product-card p {
   color: var(--muted);
   line-height: 1.6;
