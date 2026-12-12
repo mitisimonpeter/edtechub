@@ -59,6 +59,9 @@
 }
 
 .solutions-map strong {
+  display: grid;
+  justify-items: center;
+  gap: .45rem;
   z-index: 1;
   width: 10rem;
   color: white;
@@ -68,6 +71,9 @@
 }
 
 .solutions-map span {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
   position: absolute;
   z-index: 1;
   border: 1px solid rgba(255, 255, 255, 0.17);
@@ -76,6 +82,23 @@
   color: var(--text);
   font-weight: 900;
   padding: 0.78rem 0.9rem;
+}
+
+.solutions-map svg {
+  width: 1.1em;
+  height: 1.1em;
+  flex: none;
+  color: var(--teal);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.solutions-map strong svg {
+  width: 1.65em;
+  height: 1.65em;
 }
 
 .solutions-map span:nth-child(1) {
