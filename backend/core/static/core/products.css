@@ -1002,6 +1002,19 @@ summary {
   background: #22505a;
 }
 
+.featured-product-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .5rem;
+  width: 100%;
+  margin-top: auto;
+}
+
+.featured-product-actions .button.primary {
+  margin-top: 0;
+  padding-inline: .75rem;
+}
+
 .featured-product-card .button:focus-visible {
   outline: 2px solid #8ee7dd;
   outline-offset: 3px;
