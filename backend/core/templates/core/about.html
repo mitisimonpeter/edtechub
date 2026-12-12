@@ -8,6 +8,7 @@
   <title>About | Edtech Hub Uganda</title>
   <link rel="stylesheet" href="{% static 'core/styles.css' %}?v=white-buttons" />
   <link rel="stylesheet" href="{% static 'core/about.css' %}?v=professional-about-cta" />
+  <link rel="stylesheet" href="{% static 'core/site-footer.css' %}">
 </head>
 <body>
   <div class="page-shell content-page about-page">
@@ -205,10 +206,7 @@
         </section>
     </main>
 
-    <footer class="site-footer">
-      <p>&copy; {% now 'Y' %} Edtech Hub Uganda. Bridging the digital divide.</p>
-      <p><a href="{% url 'privacy_policy' %}" style="color: inherit; text-decoration: underline;">Privacy Policy</a></p>
-    </footer>
+    {% include 'core/site_footer.html' %}
   </div>
   <script src="{% static 'core/scripts.js' %}"></script>
 </body>

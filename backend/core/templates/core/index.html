@@ -331,6 +331,7 @@ Design Notes:
       }
     }
   </style>
+  <link rel="stylesheet" href="{% static 'core/site-footer.css' %}">
 </head>
 <body class="font-sans text-white antialiased">
   <div class="pointer-events-none fixed inset-0 site-grid"></div>
@@ -594,10 +595,7 @@ Design Notes:
     </section>
   </main>
 
-  <footer class="border-t border-white/10 px-5 py-8 text-center text-sm text-white/60 sm:px-8">
-    <p>&copy; {% now 'Y' %} Edtech Hub Uganda. Bridging the digital divide.</p>
-    <p><a href="{% url 'privacy_policy' %}" style="color: inherit; text-decoration: underline;">Privacy Policy</a></p>
-  </footer>
+  {% include 'core/site_footer.html' %}
   <script>
     const revealItems = document.querySelectorAll('.reveal');
 

@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="{% static 'core/styles.css' %}?v=white-buttons" />
   <link rel="stylesheet" href="{% static 'core/products.css' %}?v=glassy-catalogue-overview" />
   <link rel="stylesheet" href="{% static 'core/featured-products.css' %}">
+  <link rel="stylesheet" href="{% static 'core/site-footer.css' %}">
 </head>
 <body>
   <div class="page-shell content-page products-page">
@@ -285,10 +286,7 @@
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>&copy; {% now 'Y' %} Edtech Hub Uganda. Bridging the digital divide.</p>
-      <p><a href="{% url 'privacy_policy' %}" style="color: inherit; text-decoration: underline;">Privacy Policy</a></p>
-    </footer>
+    {% include 'core/site_footer.html' %}
   </div>
   <script>
     document.addEventListener('DOMContentLoaded', function() {

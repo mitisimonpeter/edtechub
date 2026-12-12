@@ -1,0 +1,34 @@
+.edtech-footer {
+  position: relative;
+  padding: 1.75rem 1rem;
+  border-top: 1px solid rgba(255, 255, 255, .13);
+  text-align: center;
+  background: #091525;
+  color: #b9c6d8;
+  font-size: .875rem;
+}
+
+.edtech-footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .35rem 1rem;
+}
+
+.edtech-footer-links a {
+  padding: .35rem .25rem;
+  color: #e4eef9;
+}
+
+.edtech-footer-links a:hover {
+  text-decoration: underline;
+}
+
+.edtech-footer-links a:focus-visible {
+  outline: 2px solid #8ee7dd;
+  outline-offset: 3px;
+}
+
+.edtech-footer p {
+  margin: .85rem 0 0;
+}

@@ -8,6 +8,7 @@
   <link rel="icon" type="image/png" href="{% static 'core/images/edtech-hub-logo-mark.png' %}">
   <link rel="stylesheet" href="{% static 'core/styles.css' %}">
   <link rel="stylesheet" href="{% static 'core/privacy.css' %}">
+  <link rel="stylesheet" href="{% static 'core/site-footer.css' %}">
 </head>
 <body>
   <header class="site-header">
@@ -36,8 +37,6 @@
       </section>
     </div>
   </main>
-  <footer class="site-footer">
-    <p>&copy; {% now 'Y' %} Edtech Hub Uganda.</p>
-  </footer>
+  {% include 'core/site_footer.html' %}
 </body>
 </html>
