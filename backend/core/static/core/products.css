@@ -964,9 +964,9 @@ summary {
   width: 100%;
   height: 7rem;
   padding: 1rem;
-  border: 1px solid rgba(255, 255, 255, .7);
+  border: 1px solid rgba(190, 216, 238, .17);
   border-radius: 12px;
-  background: #f5f8fc;
+  background: radial-gradient(ellipse at center, #32475d, #1a2b3e);
 }
 
 .featured-product-logo img {
@@ -981,11 +981,20 @@ summary {
   line-height: 1.6;
 }
 
-.featured-product-card .button {
+.featured-product-card .button.primary {
   margin-top: auto;
   width: 100%;
   justify-content: space-between;
   gap: .5rem;
+  border-color: #477c7e;
+  background: #173a43;
+  color: #d4fff9;
+  box-shadow: none;
+}
+
+.featured-product-card .button.primary:hover {
+  border-color: #8ee7dd;
+  background: #22505a;
 }
 
 .featured-product-card .button:focus-visible {
