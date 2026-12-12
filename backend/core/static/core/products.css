@@ -38,15 +38,15 @@
 
 .all-products {
   scroll-margin-top: 6rem;
-  order: 2;
-}
-
-.flagship-product {
   order: 3;
 }
 
-.book-demo-section {
+.flagship-product {
   order: 4;
+}
+
+.book-demo-section {
+  order: 5;
 }
 
 .products-hero,
@@ -908,6 +908,7 @@ summary {
 }
 
 .featured-products {
+  order: 2;
   margin-block: 0 clamp(2rem, 5vw, 4rem);
   padding: clamp(1rem, 4vw, 2.5rem);
   border: 1px solid var(--line);
