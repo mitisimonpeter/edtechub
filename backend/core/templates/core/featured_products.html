@@ -1,0 +1,28 @@
+{% load static %}
+
+      <section class="featured-products" id="featured-products" aria-labelledby="featured-products-title">
+        <h2 id="featured-products-title">Featured products</h2>
+        <div class="featured-product-grid">
+          <article class="featured-product-card">
+            <div class="featured-product-logo"><img src="{% static 'core/images/tr-ade-logo.png' %}" alt=""></div>
+            <h3>Tr. Ade</h3>
+            <p>Playful learning for Uganda’s pre-primary and primary learners, online and offline.</p>
+            <a href="https://ade.edtechub.org/" class="button primary">Open Tr. Ade <span aria-hidden="true">↗</span></a>
+          </article>
+          <article class="featured-product-card">
+            <div class="featured-product-logo"><img src="{% static 'core/images/ed-classmonitor-logo.png' %}" alt=""></div>
+            <h3>ED ClassMonitor</h3>
+            <p>Classroom monitoring and reporting for Nursery, Primary, and Secondary (O-Level and A-Level).</p>
+            <div class="featured-product-actions" role="group" aria-label="ED ClassMonitor school portals">
+              <a href="https://classmonitor.edtechub.org/" class="button primary">Primary <span aria-hidden="true">↗</span></a>
+              <a href="https://stmarysssnamaliga.sc.ug/" class="button primary">Secondary <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article class="featured-product-card">
+            <div class="featured-product-logo"><img class="gronera-logo" src="{% static 'core/images/gronera-mark.png' %}" alt=""></div>
+            <h3>Gronera</h3>
+            <p>A directory for finding Ugandan agricultural products and connecting producers with buyers in local and international markets.</p>
+            <a href="https://gronera.com/" class="button primary">Open Gronera <span aria-hidden="true">↗</span></a>
+          </article>
+        </div>
+      </section>

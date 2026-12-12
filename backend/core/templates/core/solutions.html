@@ -8,6 +8,7 @@
   <title>Solutions | Edtech Hub Uganda</title>
   <link rel="stylesheet" href="{% static 'core/styles.css' %}?v=white-buttons" />
   <link rel="stylesheet" href="{% static 'core/solutions.css' %}?v=service-list-markers" />
+  <link rel="stylesheet" href="{% static 'core/featured-products.css' %}">
 </head>
 <body>
   <div class="page-shell content-page solutions-page">
@@ -48,6 +49,8 @@
           <strong>School ecosystem</strong>
         </div>
       </section>
+
+      {% include 'core/featured_products.html' %}
 
       <section class="solution-overview">
         <div class="overview-card">
