@@ -1,7 +1,10 @@
 from django.test import TestCase
 from django.urls import reverse
+from django.utils import timezone
+from datetime import timedelta
+from django.contrib.auth import get_user_model
 
-from .models import NewsletterSubscriber
+from .models import BlogPost, ContactMessage, NewsletterSubscriber
 
 
 class NewsletterSignupTests(TestCase):
@@ -38,3 +41,105 @@ class NewsletterSignupTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertContains(response, 'Enter a valid email address to subscribe.')
         self.assertEqual(NewsletterSubscriber.objects.count(), 0)
+
+
+class CompanyPageTests(TestCase):
+    def test_public_pages_share_navigation_and_footer(self):
+        for name in ('home', 'about', 'solutions', 'products', 'blog', 'contact', 'privacy_policy'):
+            with self.subTest(page=name):
+                response = self.client.get(reverse(name))
+                self.assertEqual(response.status_code, 200)
+                self.assertContains(response, 'aria-label="Primary navigation"', count=1)
+                self.assertContains(response, 'id="main-content"', count=1)
+                self.assertContains(response, 'class="edtech-footer"', count=1)
+                for link in ('about', 'solutions', 'products', 'blog', 'contact'):
+                    self.assertContains(response, f'href="{reverse(link)}"')
+
+    def test_contact_message_is_saved_and_refresh_does_not_resubmit(self):
+        response = self.client.post(reverse('contact'), {
+            'name': 'School team', 'email': 'school@example.com', 'message': 'We would like a pilot.'
+        }, follow=True)
+        self.assertRedirects(response, reverse('contact'))
+        self.assertContains(response, 'Your message has been received')
+        self.assertEqual(ContactMessage.objects.get().message, 'We would like a pilot.')
+        self.client.get(reverse('contact'))
+        self.assertEqual(ContactMessage.objects.count(), 1)
+
+    def test_invalid_contact_message_is_not_saved(self):
+        response = self.client.post(reverse('contact'), {'name': 'School', 'email': 'invalid', 'message': ''})
+        self.assertContains(response, 'Enter a valid email address.')
+        self.assertFalse(ContactMessage.objects.exists())
+
+
+class BlogTests(TestCase):
+    @classmethod
+    def setUpTestData(cls):
+        cls.published = BlogPost.objects.create(
+            title='Learning together', slug='learning-together', excerpt='News from our team.',
+            body='First paragraph.\n\nSecond paragraph. <script>alert(1)</script>',
+            status=BlogPost.Status.PUBLISHED, published_at=timezone.now() - timedelta(days=1),
+        )
+        cls.draft = BlogPost.objects.create(
+            title='Internal draft', slug='internal-draft', excerpt='Not public.', body='Draft body.'
+        )
+        cls.scheduled = BlogPost.objects.create(
+            title='Future announcement', slug='future-announcement', excerpt='Not yet.', body='Future body.',
+            status=BlogPost.Status.PUBLISHED, published_at=timezone.now() + timedelta(days=1),
+        )
+
+    def test_only_published_posts_appear_on_blog_and_home(self):
+        for name in ('blog', 'home'):
+            with self.subTest(page=name):
+                response = self.client.get(reverse(name))
+                self.assertContains(response, self.published.title)
+                self.assertNotContains(response, self.draft.title)
+                self.assertNotContains(response, self.scheduled.title)
+
+    def test_article_renders_paragraphs_and_escapes_html(self):
+        response = self.client.get(self.published.get_absolute_url())
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, '<p>First paragraph.</p>', html=True)
+        self.assertContains(response, '&lt;script&gt;alert(1)&lt;/script&gt;')
+        self.assertNotContains(response, '<script>alert(1)</script>')
+
+    def test_draft_scheduled_and_unknown_articles_return_404(self):
+        for slug in (self.draft.slug, self.scheduled.slug, 'missing-post'):
+            self.assertEqual(self.client.get(reverse('blog_detail', args=[slug])).status_code, 404)
+
+    def test_blog_pagination_and_home_latest_posts(self):
+        for number in range(10):
+            BlogPost.objects.create(
+                title=f'Update {number}', slug=f'update-{number}', excerpt='Team update.', body='News.',
+                status=BlogPost.Status.PUBLISHED,
+            )
+        response = self.client.get(reverse('blog'))
+        self.assertEqual(len(response.context['page_obj']), 9)
+        self.assertContains(response, '?page=2')
+        response = self.client.get(reverse('blog'), {'page': 2})
+        self.assertEqual(len(response.context['page_obj']), 2)
+        response = self.client.get(reverse('home'))
+        self.assertEqual(len(response.context['latest_posts']), 3)
+        self.assertNotContains(response, self.published.title)
+
+    def test_empty_blog_has_helpful_message(self):
+        BlogPost.objects.all().delete()
+        response = self.client.get(reverse('blog'))
+        self.assertContains(response, 'Check back for our first article.')
+
+    def test_staff_can_add_and_publish_a_blog_post(self):
+        admin_user = get_user_model().objects.create_superuser('editor', 'editor@example.com', 'test-password')
+        self.client.force_login(admin_user)
+        response = self.client.post(reverse('admin:core_blogpost_add'), {
+            'title': 'New company update', 'slug': 'new-company-update', 'excerpt': 'Company news.',
+            'body': 'Published through the admin.', 'author': 'Edtech Hub Uganda',
+            'category': 'Company news', 'status': BlogPost.Status.PUBLISHED,
+            'published_at_0': '2020-01-01', 'published_at_1': '12:00:00', '_save': 'Save',
+        })
+        self.assertEqual(response.status_code, 302)
+        post = BlogPost.objects.get(slug='new-company-update')
+        self.assertContains(self.client.get(post.get_absolute_url()), 'Published through the admin.')
+
+    def test_anonymous_users_cannot_access_blog_editor(self):
+        response = self.client.get(reverse('admin:core_blogpost_add'))
+        self.assertEqual(response.status_code, 302)
+        self.assertIn('/admin/login/', response.url)

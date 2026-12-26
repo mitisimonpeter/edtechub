@@ -1,0 +1,18 @@
+.company-header { position: sticky; top: 0; z-index: 60; background: rgba(6,16,29,.96); border-bottom: 1px solid #ffffff20; color: #f7fbff; backdrop-filter: blur(18px); }
+.company-header-inner { max-width: 1280px; margin: auto; padding: 16px 24px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.company-brand { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 800; text-decoration: none; color: inherit; }
+.company-brand img { width: 46px; height: 46px; object-fit: contain; }
+.company-nav { display: flex; flex-wrap: wrap; gap: 4px; }
+.company-nav a { display: block; padding: 10px 12px; border-radius: 8px; color: #c4d1e0; font-size: 14px; font-weight: 700; text-decoration: none; }
+.company-nav a:hover, .company-nav a[aria-current="page"] { color: #21c7b7; background: #21c7b712; }
+.company-nav a:focus-visible, .company-brand:focus-visible { outline: 2px solid #f6b44b; outline-offset: 3px; }
+.site-skip { position: fixed; top: -100px; left: 16px; padding: 12px 18px; background: white; color: #07111f; z-index: 100; }
+.site-skip:focus { top: 12px; }
+main[id] { scroll-margin-top: 140px; }
+@media (max-width: 850px) {
+  .company-header-inner { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 16px; }
+  .company-brand { font-size: 16px; }
+  .company-brand img { width: 36px; height: 36px; }
+  .company-nav { width: 100%; }
+  .company-nav a { padding: 9px 10px; }
+}

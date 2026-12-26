@@ -1,37 +1,15 @@
+{% extends "core/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <link rel="icon" type="image/png" href="{% static 'core/images/edtech-hub-logo-mark.png' %}">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Products | Edtech Hub Uganda</title>
-  <link rel="stylesheet" href="{% static 'core/styles.css' %}?v=white-buttons" />
-  <link rel="stylesheet" href="{% static 'core/products.css' %}?v=glassy-catalogue-overview" />
+{% block title %}Products | Edtech Hub Uganda{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'core/products.css' %}?v=glassy-catalogue-overview" />
   <link rel="stylesheet" href="{% static 'core/featured-products.css' %}?v=edsacco">
-  <link rel="stylesheet" href="{% static 'core/site-footer.css' %}">
-</head>
-<body>
-  <div class="page-shell content-page products-page">
-    <header class="site-header">
-      <div class="container">
-        <div class="header-content">
-          <a href="/" class="logo" aria-label="Edtech Hub Uganda home">
-            <span class="logo-icon"><img src="{% static 'core/images/edtech-hub-logo-mark.png' %}" alt="" /></span>
-            <span class="logo-text">Edtech Hub Uganda</span>
-          </a>
-          <nav class="site-nav" aria-label="Primary navigation">
-            <a href="/">Home</a>
-            <a href="/about">About</a>
-            <a href="/solutions">Solutions</a>
-            <a href="{% url 'products' %}" aria-current="page">Products</a>
-            <a href="{% url 'home' %}#newsletter">Newsletter</a>
-          </nav>
-        </div>
-      </div>
-    </header>
+{% endblock %}
+{% block content %}
+<div class="page-shell content-page products-page">
 
-    <main class="products-main">
+
+    <main id="main-content" class="products-main">
       <section class="products-hero">
         <div class="products-hero-copy">
           <span class="section-kicker">Product suite</span>
@@ -286,7 +264,7 @@
       </section>
     </main>
 
-    {% include 'core/site_footer.html' %}
+
   </div>
   <script>
     document.addEventListener('DOMContentLoaded', function() {
@@ -365,5 +343,4 @@
     });
   </script>
   <script src="{% static 'core/scripts.js' %}?v=service-card-reveals"></script>
-</body>
-</html>
+{% endblock %}

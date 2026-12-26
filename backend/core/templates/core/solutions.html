@@ -1,37 +1,15 @@
+{% extends "core/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <link rel="icon" type="image/png" href="{% static 'core/images/edtech-hub-logo-mark.png' %}">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Solutions | Edtech Hub Uganda</title>
-  <link rel="stylesheet" href="{% static 'core/styles.css' %}?v=white-buttons" />
-  <link rel="stylesheet" href="{% static 'core/solutions.css' %}?v=school-ecosystem-icons" />
+{% block title %}Solutions | Edtech Hub Uganda{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'core/solutions.css' %}?v=school-ecosystem-icons" />
   <link rel="stylesheet" href="{% static 'core/featured-products.css' %}?v=edsacco">
-  <link rel="stylesheet" href="{% static 'core/site-footer.css' %}">
-</head>
-<body>
-  <div class="page-shell content-page solutions-page">
-    <header class="site-header">
-      <div class="container">
-        <div class="header-content">
-          <a href="/" class="logo" aria-label="Edtech Hub Uganda home">
-            <span class="logo-icon"><img src="{% static 'core/images/edtech-hub-logo-mark.png' %}" alt="" /></span>
-            <span class="logo-text">Edtech Hub Uganda</span>
-          </a>
-          <nav class="site-nav" aria-label="Primary navigation">
-            <a href="/">Home</a>
-            <a href="/about">About</a>
-            <a href="/solutions">Solutions</a>
-            <a href="/products">Products</a>
-            <a href="/#newsletter">Newsletter</a>
-          </nav>
-        </div>
-      </div>
-    </header>
+{% endblock %}
+{% block content %}
+<div class="page-shell content-page solutions-page">
 
-    <main class="content-main">
+
+    <main id="main-content" class="content-main">
       <section class="solutions-hero">
         <div>
           <span class="section-kicker">Solutions</span>
@@ -264,14 +242,13 @@
           <p>We can recommend a focused starting point or a full digital transformation roadmap.</p>
         </div>
         <div class="cta-buttons">
-          <a href="/#newsletter" class="button primary">Request consultation</a>
-          <a href="/about" class="button secondary">Learn about us</a>
+          <a href="{% url 'contact' %}" class="button primary">Request consultation</a>
+          <a href="{% url 'about' %}" class="button secondary">Learn about us</a>
         </div>
       </section>
     </main>
 
-    {% include 'core/site_footer.html' %}
+
   </div>
   <script src="{% static 'core/scripts.js' %}"></script>
-</body>
-</html>
+{% endblock %}

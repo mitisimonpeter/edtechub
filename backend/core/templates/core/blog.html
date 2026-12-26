@@ -1,0 +1,36 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Blog | Edtech Hub Uganda{% endblock %}
+{% block description %}Company news, classroom ideas, and stories about digital education from Edtech Hub Uganda.{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'core/blog.css' %}">{% endblock %}
+{% block content %}
+<main id="main-content" class="journal-main">
+  <section class="journal-hero">
+    <div>
+      <span class="journal-kicker">The Edtech Hub journal</span>
+      <h1>Ideas for a more connected learning future.</h1>
+      <p>Company news, practical insights, and stories from our work in digital education.</p>
+    </div>
+    <img src="{% static 'core/images/collaborative-computer-learning.jpg' %}" alt="Students learning together in a computer classroom" width="600" height="400">
+  </section>
+  <section class="journal-section" aria-labelledby="articles-heading">
+    <div class="journal-section-heading"><h2 id="articles-heading">Latest articles</h2><span>From Edtech Hub Uganda</span></div>
+    {% if page_obj.object_list %}
+    <div class="journal-grid">
+      {% for post in page_obj %}
+      {% include 'core/blog_card.html' %}
+      {% endfor %}
+    </div>
+    {% if page_obj.has_other_pages %}
+    <nav class="journal-pagination" aria-label="Blog pages">
+      {% if page_obj.has_previous %}<a href="?page={{ page_obj.previous_page_number }}">&larr; Newer articles</a>{% endif %}
+      <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+      {% if page_obj.has_next %}<a href="?page={{ page_obj.next_page_number }}">Older articles &rarr;</a>{% endif %}
+    </nav>
+    {% endif %}
+    {% else %}
+    <div class="journal-empty"><h3>Our next chapter starts here.</h3><p>We are preparing company updates, learning stories, and practical insights. Check back for our first article.</p><a class="journal-button" href="{% url 'home' %}#newsletter">Get company updates &rarr;</a></div>
+    {% endif %}
+  </section>
+</main>
+{% endblock %}

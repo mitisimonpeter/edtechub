@@ -1,16 +1,36 @@
 from django.contrib import messages
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
+from django.core.paginator import Paginator
 from django.http import JsonResponse
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
-from .forms import NewsletterSignupForm
-from .models import NewsletterSubscriber
+from .forms import ContactForm, NewsletterSignupForm
+from .models import BlogPost, NewsletterSubscriber
 
 
 def home(request):
-    return render(request, 'core/index.html')
+    return render(request, 'core/index.html', {'latest_posts': BlogPost.objects.published()[:3]})
+
+
+def blog(request):
+    page = Paginator(BlogPost.objects.published(), 9).get_page(request.GET.get('page'))
+    return render(request, 'core/blog.html', {'page_obj': page})
+
+
+def blog_detail(request, slug):
+    post = get_object_or_404(BlogPost.objects.published(), slug=slug)
+    return render(request, 'core/blog_detail.html', {'post': post})
+
+
+def contact(request):
+    form = ContactForm(request.POST if request.method == 'POST' else None)
+    if request.method == 'POST' and form.is_valid():
+        form.save()
+        messages.success(request, 'Thank you. Your message has been received by Edtech Hub Uganda.')
+        return redirect('contact')
+    return render(request, 'core/contact.html', {'form': form})
 
 
 def about(request):

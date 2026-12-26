@@ -1,0 +1,38 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}Contact | Edtech Hub Uganda{% endblock %}
+{% block description %}Contact Edtech Hub Uganda about school technology, digital learning, pilot programs, and partnerships.{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'core/blog.css' %}">{% endblock %}
+{% block content %}
+<main id="main-content" class="journal-main">
+  <section class="contact-intro">
+    <span class="journal-kicker">Let's work together</span>
+    <h1>Start a conversation.</h1>
+    <p>Tell us about your school, a pilot program, or a partnership you have in mind.</p>
+  </section>
+  <div class="contact-grid">
+    <aside class="contact-details">
+      <h2>Edtech Hub Uganda</h2>
+      <p>Kampala, Uganda</p>
+      <dl>
+        <dt>Email</dt><dd><a href="mailto:info@edtechub.org">info@edtechub.org</a></dd>
+        <dt>Phone / WhatsApp</dt><dd><a href="tel:+256787574464">+256 787 574 464</a><br><a href="tel:+256742965767">+256 742 965 767</a></dd>
+      </dl>
+      <a class="journal-read" href="{% url 'home' %}#newsletter">Subscribe to company updates &rarr;</a>
+    </aside>
+    <section class="contact-panel" aria-labelledby="message-heading">
+      <h2 id="message-heading">Send us a message</h2>
+      {% for message in messages %}<p class="contact-success" role="status">{{ message }}</p>{% endfor %}
+      <form method="post" action="{% url 'contact' %}" class="contact-form">
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+        {% for field in form %}
+        <div>{{ field.label_tag }}{{ field }}{{ field.errors }}</div>
+        {% endfor %}
+        <p>Your details will be used to respond to your enquiry. <a href="{% url 'privacy_policy' %}">Privacy policy</a></p>
+        <button type="submit" class="journal-button">Send message &rarr;</button>
+      </form>
+    </section>
+  </div>
+</main>
+{% endblock %}

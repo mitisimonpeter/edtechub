@@ -1,36 +1,14 @@
+{% extends "core/base.html" %}
 {% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <link rel="icon" type="image/png" href="{% static 'core/images/edtech-hub-logo-mark.png' %}">
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>About | Edtech Hub Uganda</title>
-  <link rel="stylesheet" href="{% static 'core/styles.css' %}?v=white-buttons" />
-  <link rel="stylesheet" href="{% static 'core/about.css' %}?v=professional-about-cta" />
-  <link rel="stylesheet" href="{% static 'core/site-footer.css' %}">
-</head>
-<body>
-  <div class="page-shell content-page about-page">
-    <header class="site-header">
-      <div class="container">
-        <div class="header-content">
-          <a href="/" class="logo" aria-label="Edtech Hub Uganda home">
-            <span class="logo-icon"><img src="{% static 'core/images/edtech-hub-logo-mark.png' %}" alt="" /></span>
-            <span class="logo-text">Edtech Hub Uganda</span>
-          </a>
-          <nav class="site-nav" aria-label="Primary navigation">
-            <a href="/">Home</a>
-            <a href="/about">About</a>
-            <a href="/solutions">Solutions</a>
-            <a href="/products">Products</a>
-            <a href="/#newsletter">Newsletter</a>
-          </nav>
-        </div>
-      </div>
-    </header>
+{% block title %}About | Edtech Hub Uganda{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'core/about.css' %}?v=professional-about-cta" />
+{% endblock %}
+{% block content %}
+<div class="page-shell content-page about-page">
 
-    <main class="content-main">
+
+    <main id="main-content" class="content-main">
       <section class="about-hero page-section">
         <div class="about-hero-content">
           <div class="about-hero-copy">
@@ -201,13 +179,12 @@
           </div>
           <div class="about-cta-actions">
             <a href="mailto:info@edtechub.org?subject=Partnership%20with%20Edtech%20Hub%20Uganda" class="button primary">Start a Conversation</a>
-            <a href="/solutions" class="button secondary">Explore Solutions</a>
+            <a href="{% url 'solutions' %}" class="button secondary">Explore Solutions</a>
           </div>
         </section>
     </main>
 
-    {% include 'core/site_footer.html' %}
+
   </div>
   <script src="{% static 'core/scripts.js' %}"></script>
-</body>
-</html>
+{% endblock %}

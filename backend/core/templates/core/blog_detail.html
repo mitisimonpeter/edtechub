@@ -1,0 +1,21 @@
+{% extends 'core/base.html' %}
+{% load static %}
+{% block title %}{{ post.title }} | Edtech Hub Uganda{% endblock %}
+{% block description %}{{ post.excerpt }}{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'core/blog.css' %}">{% endblock %}
+{% block content %}
+<main id="main-content" class="journal-main article-main">
+  <article>
+    <header class="article-heading">
+      <a class="journal-read" href="{% url 'blog' %}">&larr; All articles</a>
+      <p class="journal-kicker">{{ post.category }}</p>
+      <h1>{{ post.title }}</h1>
+      <p class="article-intro">{{ post.excerpt }}</p>
+      <div class="journal-meta"><span>By {{ post.author }}</span><time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:'j F Y' }}</time></div>
+    </header>
+    {% if post.cover_image_url %}<img class="article-cover" src="{{ post.cover_image_url }}" alt="{{ post.cover_image_alt }}" decoding="async">{% endif %}
+    <div class="article-body">{{ post.body|linebreaks }}</div>
+    <footer class="article-footer"><p>Continue exploring ideas and updates from Edtech Hub Uganda.</p><a class="journal-button" href="{% url 'blog' %}">More from the blog &rarr;</a></footer>
+  </article>
+</main>
+{% endblock %}

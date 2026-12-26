@@ -1,9 +1,13 @@
 from django.urls import path
 from django.views.generic import TemplateView
 from .views import classmonitor, classmonitor_dashboard, classmonitor_login, health, home, about, products, solutions, subscribe
+from .views import blog, blog_detail, contact
 
 urlpatterns = [
     path('', home, name='home'),
+    path('blog/', blog, name='blog'),
+    path('blog/<slug:slug>/', blog_detail, name='blog_detail'),
+    path('contact/', contact, name='contact'),
     path('privacy-policy/', TemplateView.as_view(template_name='core/privacy_policy.html'), name='privacy_policy'),
     path('about/', about, name='about'),
     path('solutions/', solutions, name='solutions'),
