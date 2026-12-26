@@ -29,6 +29,13 @@ description can be added. Posts start as drafts; select **Published** and save
 to make a post visible. A future publication date schedules it for later (the
 admin displays dates in UTC). Keep a published slug unchanged to preserve links.
 Published posts appear at `/blog/` and the newest three appear on the homepage.
+Use **Cover image > Choose file** to upload a JPG, PNG, or WebP image (up to
+5 MB and 24 million pixels). Uploaded images take priority over external links.
+Add image alternative text describing the picture. External links must point
+directly to image files; Google Drive viewing-page links are not image files.
+Uploaded files live in `MEDIA_ROOT` and must be retained during deployments.
+On Namecheap, media is served by Apache from `/home/edteaiwv/public_html/media`
+at `/media/`; production settings use that directory as `MEDIA_ROOT`.
 Contact form submissions can be read under **Contact messages** in admin;
 the form stores enquiries and does not send email notifications.
 

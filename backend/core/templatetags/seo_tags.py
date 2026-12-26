@@ -33,7 +33,8 @@ def seo_metadata(context):
     if post and name == 'blog_detail':
         title = f'{post.title} | {COMPANY_NAME}'
         description = post.excerpt
-        image = post.cover_image_url or image
+        cover = post.cover_image_src
+        image = (SITE_URL + cover if cover.startswith('/') else cover) if cover else image
         graph.append({
             '@type': 'BlogPosting', '@id': canonical + '#article',
             'headline': post.title, 'description': description, 'image': [image],

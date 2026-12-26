@@ -1,6 +1,8 @@
 from django.db import models
 from django.urls import reverse
 from django.utils import timezone
+from django.core.validators import FileExtensionValidator
+from .uploads import blog_image_path, validate_image_size
 
 
 class ContactMessage(models.Model):
@@ -45,7 +47,10 @@ class BlogPost(models.Model):
     body = models.TextField(help_text='Write plain text. Separate paragraphs with a blank line.')
     author = models.CharField(max_length=150, default='Edtech Hub Uganda')
     category = models.CharField(max_length=80, default='Company news')
-    cover_image_url = models.URLField(blank=True, help_text='Optional HTTPS address of a company image.')
+    cover_image = models.ImageField(upload_to=blog_image_path, blank=True,
+        validators=[FileExtensionValidator(['jpg', 'jpeg', 'png', 'webp']), validate_image_size],
+        help_text='Upload a JPG, PNG, or WebP image, up to 5 MB. Takes priority over the image link.')
+    cover_image_url = models.URLField(blank=True, help_text='Optional direct HTTPS image URL. Google Drive viewing pages cannot be used as image links.')
     cover_image_alt = models.CharField(max_length=200, blank=True)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT)
     published_at = models.DateTimeField(default=timezone.now, help_text='A future date schedules a published post for later.')
@@ -63,3 +68,7 @@ class BlogPost(models.Model):
 
     def get_absolute_url(self):
         return reverse('blog_detail', kwargs={'slug': self.slug})
+
+    @property
+    def cover_image_src(self):
+        return self.cover_image.url if self.cover_image else self.cover_image_url

@@ -8,6 +8,13 @@ from .models import BlogPost, ContactMessage, NewsletterSubscriber, SiteSetting
 import json
 import re
 from xml.etree import ElementTree
+from io import BytesIO
+from tempfile import TemporaryDirectory
+from django.test import override_settings
+from django.core.files.uploadedfile import SimpleUploadedFile
+from PIL import Image
+
+from .forms import BlogPostAdminForm
 
 
 class NewsletterSignupTests(TestCase):
@@ -207,3 +214,58 @@ class SearchEngineTests(TestCase):
         self.assertNotContains(response, 'Disallow: /static/')
         for name in ('classmonitor_login', 'classmonitor_dashboard'):
             self.assertContains(self.client.get(reverse(name)), 'content="noindex, follow"')
+
+
+class BlogImageUploadTests(TestCase):
+    def setUp(self):
+        directory = TemporaryDirectory()
+        self.addCleanup(directory.cleanup)
+        media = override_settings(MEDIA_ROOT=directory.name, MEDIA_URL='/media/')
+        media.enable()
+        self.addCleanup(media.disable)
+        self.data = {'title': 'Image article', 'slug': 'image-article', 'excerpt': 'An image.',
+                     'body': 'Article text.', 'author': 'Edtech Hub Uganda', 'category': 'Company news',
+                     'status': 'published', 'published_at': '2020-01-01 12:00:00'}
+
+    def image(self):
+        buffer = BytesIO()
+        Image.new('RGB', (4, 4), color='teal').save(buffer, format='PNG')
+        return SimpleUploadedFile('cover.png', buffer.getvalue(), content_type='image/png')
+
+    def test_admin_accepts_upload_and_public_pages_prefer_it_over_link(self):
+        user = get_user_model().objects.create_superuser('uploader', '', 'test-password')
+        self.client.force_login(user)
+        data = {**self.data, 'cover_image': self.image(),
+                'cover_image_url': 'https://drive.google.com/file/d/example/view',
+                'published_at_0': '2020-01-01', 'published_at_1': '12:00:00'}
+        response = self.client.post(reverse('admin:core_blogpost_add'), data)
+        self.assertEqual(response.status_code, 302)
+        post = BlogPost.objects.get(slug='image-article')
+        self.assertTrue(post.cover_image.storage.exists(post.cover_image.name))
+        self.assertTrue(post.cover_image_src.startswith('/media/blog/'))
+        for url in (reverse('blog'), post.get_absolute_url()):
+            self.assertContains(self.client.get(url), f'src="{post.cover_image.url}"')
+        self.assertContains(self.client.get(post.get_absolute_url()), 'https://edtechub.org' + post.cover_image.url)
+        editor = self.client.get(reverse('admin:core_blogpost_change', args=[post.pk]))
+        self.assertContains(editor, 'enctype="multipart/form-data"')
+
+    def test_non_image_file_is_rejected(self):
+        form = BlogPostAdminForm(self.data, {'cover_image': SimpleUploadedFile('fake.png', b'not an image', content_type='image/png')})
+        self.assertFalse(form.is_valid())
+        self.assertIn('cover_image', form.errors)
+
+    def test_image_over_size_limit_is_rejected(self):
+        content = self.image().read() + b'0' * (5 * 1024 * 1024)
+        form = BlogPostAdminForm(self.data, {'cover_image': SimpleUploadedFile('large.png', content, content_type='image/png')})
+        self.assertFalse(form.is_valid())
+        self.assertIn('Choose an image smaller than 5 MB.', form.errors['cover_image'])
+
+    def test_drive_view_link_without_upload_has_clear_error(self):
+        form = BlogPostAdminForm({**self.data, 'cover_image_url': 'https://drive.google.com/file/d/example/view'})
+        self.assertFalse(form.is_valid())
+        self.assertIn('cover_image_url', form.errors)
+
+    def test_direct_image_link_still_works(self):
+        form = BlogPostAdminForm({**self.data, 'cover_image_url': 'https://example.com/cover.jpg'})
+        self.assertTrue(form.is_valid(), form.errors)
+        self.assertEqual(form.save().cover_image_src, 'https://example.com/cover.jpg')

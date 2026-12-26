@@ -1,8 +1,8 @@
 {% load static %}
 <article class="journal-card">
   <a class="journal-card-image" href="{{ post.get_absolute_url }}" aria-label="Read {{ post.title }}">
-    {% if post.cover_image_url %}
-    <img src="{{ post.cover_image_url }}" alt="{{ post.cover_image_alt }}" loading="lazy" decoding="async" width="600" height="400">
+    {% if post.cover_image_src %}
+    <img src="{{ post.cover_image_src }}" alt="{{ post.cover_image_alt }}" loading="lazy" decoding="async" width="600" height="400">
     {% else %}
     <img src="{% static 'core/images/students-digital-skills.jpg' %}" alt="Students practicing digital skills" loading="lazy" decoding="async" width="600" height="400">
     {% endif %}

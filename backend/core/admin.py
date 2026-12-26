@@ -1,5 +1,6 @@
 from django.contrib import admin
 from .models import BlogPost, ContactMessage, NewsletterSubscriber, SiteSetting
+from .forms import BlogPostAdminForm
 
 
 @admin.register(ContactMessage)
@@ -22,6 +23,7 @@ class SiteSettingAdmin(admin.ModelAdmin):
 
 @admin.register(BlogPost)
 class BlogPostAdmin(admin.ModelAdmin):
+    form = BlogPostAdminForm
     list_display = ('title', 'author', 'category', 'status', 'published_at')
     list_filter = ('status', 'category')
     search_fields = ('title', 'excerpt', 'body', 'author')
@@ -30,6 +32,7 @@ class BlogPostAdmin(admin.ModelAdmin):
     date_hierarchy = 'published_at'
     fieldsets = (
         (None, {'fields': ('title', 'slug', 'excerpt', 'body')}),
-        ('Details', {'fields': ('author', 'category', 'cover_image_url', 'cover_image_alt')}),
+        ('Details', {'fields': ('author', 'category')}),
+        ('Cover image', {'fields': ('cover_image', 'cover_image_alt', 'cover_image_url')}),
         ('Publishing', {'fields': ('status', 'published_at', 'created_at', 'updated_at')}),
     )

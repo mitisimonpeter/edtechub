@@ -21,3 +21,4 @@ frontend/.next
 /edtechub_backend*.zip
 /backend/runserver.*.log
 /backend/staticfiles/
+/backend/media/
