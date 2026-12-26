@@ -1,13 +1,28 @@
 from django.contrib import messages
 from django.shortcuts import get_object_or_404, render
 from django.core.paginator import Paginator
-from django.http import JsonResponse
+from django.http import HttpResponse, JsonResponse
 from django.shortcuts import redirect
 from django.urls import reverse
 from django.views.decorators.http import require_POST
 
 from .forms import ContactForm, NewsletterSignupForm
 from .models import BlogPost, NewsletterSubscriber
+from .seo import PUBLIC_PAGES, SITE_URL
+
+
+def sitemap(request):
+    entries = [{'location': SITE_URL + reverse(name)} for name in PUBLIC_PAGES]
+    entries.extend({'location': SITE_URL + post.get_absolute_url(), 'lastmod': post.updated_at.isoformat()}
+                   for post in BlogPost.objects.published().only('slug', 'updated_at'))
+    return render(request, 'core/sitemap.xml', {'entries': entries}, content_type='application/xml')
+
+
+def robots(request):
+    return HttpResponse(
+        'User-agent: *\nAllow: /\nDisallow: /admin/\nDisallow: /api/\n'
+        'Disallow: /products/ed-classmonitor/login/\nDisallow: /products/ed-classmonitor/dashboard/\n'
+        f'\nSitemap: {SITE_URL}/sitemap.xml\n', content_type='text/plain')
 
 
 def home(request):

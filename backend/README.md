@@ -49,3 +49,28 @@ migration and refresh static files for this feature to work.
 
 Verify locally with `python manage.py test core` and
 `python manage.py makemigrations --check --dry-run`.
+
+Search engine setup:
+
+- `/sitemap.xml` lists the public pages and published blog posts automatically.
+  Drafts, scheduled articles, admin pages, and dashboard previews are excluded.
+- `/robots.txt` advertises the sitemap and allows crawling of public assets.
+- Public pages include canonical HTTPS URLs, unique descriptions, social sharing
+  metadata, and Organization / BlogPosting structured data.
+- Add `https://edtechub.org/` as a URL-prefix property in Google Search Console.
+  Choose HTML tag verification. In Django admin, add a Site setting with key
+  `google_site_verification` and value equal to the tag's `content` value only.
+  Save, then click Verify in Search Console. Submit `sitemap.xml` under Sitemaps
+  and request indexing of the homepage through URL Inspection.
+- Google decides whether and when to index and rank the site. Publish useful,
+  original articles about your actual programs and link to related site pages.
+
+Existing Namecheap deployment uses the local SSH key
+`~/.ssh/edtech_namecheap_login`, account `edteaiwv@66.29.153.196`, port `21098`.
+The checkout is `/home/edteaiwv/repositories/edtechubwebsite` (its origin now
+points to `mitisimonpeter/edtechub`). The running app is
+`/home/edteaiwv/edtechub_backend`, with Python environment
+`/home/edteaiwv/virtualenv/edtechub_backend/3.11/bin/activate`.
+Back up code and the SQLite database, pull `main`, sync the changed app files,
+run migrations and collectstatic in that environment, then touch the live app's
+`tmp/restart.txt`. Preserve production settings, credentials, database, and media.

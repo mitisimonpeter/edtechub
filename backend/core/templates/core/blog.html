@@ -1,7 +1,6 @@
 {% extends 'core/base.html' %}
 {% load static %}
-{% block title %}Blog | Edtech Hub Uganda{% endblock %}
-{% block description %}Company news, classroom ideas, and stories about digital education from Edtech Hub Uganda.{% endblock %}
+{% block title %}Blog{% if page_obj.number > 1 %} - Page {{ page_obj.number }}{% endif %} | Edtech Hub Uganda{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'core/blog.css' %}">{% endblock %}
 {% block content %}
 <main id="main-content" class="journal-main">

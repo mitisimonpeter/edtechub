@@ -1,11 +1,11 @@
-{% load static %}
+{% load static seo_tags %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Edtech Hub Uganda{% endblock %}</title>
-  <meta name="description" content="{% block description %}Digital education, company news, and learning opportunities from Edtech Hub Uganda.{% endblock %}">
+  {% seo_metadata %}
   <link rel="icon" type="image/png" href="{% static 'core/images/edtech-hub-logo-mark.png' %}">
   <link rel="stylesheet" href="{% static 'core/styles.css' %}">
   <link rel="stylesheet" href="{% static 'core/site-footer.css' %}">

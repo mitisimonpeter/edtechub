@@ -4,7 +4,10 @@ from django.utils import timezone
 from datetime import timedelta
 from django.contrib.auth import get_user_model
 
-from .models import BlogPost, ContactMessage, NewsletterSubscriber
+from .models import BlogPost, ContactMessage, NewsletterSubscriber, SiteSetting
+import json
+import re
+from xml.etree import ElementTree
 
 
 class NewsletterSignupTests(TestCase):
@@ -143,3 +146,64 @@ class BlogTests(TestCase):
         response = self.client.get(reverse('admin:core_blogpost_add'))
         self.assertEqual(response.status_code, 302)
         self.assertIn('/admin/login/', response.url)
+
+
+class SearchEngineTests(TestCase):
+    def test_public_pages_have_canonical_unique_metadata_and_valid_json_ld(self):
+        descriptions = set()
+        for name in ('home', 'about', 'solutions', 'products', 'blog', 'contact', 'privacy_policy', 'classmonitor'):
+            response = self.client.get(reverse(name), {'utm_source': 'test'})
+            html = response.content.decode()
+            self.assertContains(response, f'<link rel="canonical" href="https://edtechub.org{reverse(name)}">')
+            self.assertEqual(html.count('<meta name="description"'), 1)
+            description = re.search(r'<meta name="description" content="([^"]+)"', html).group(1)
+            descriptions.add(description)
+            data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html).group(1))
+            self.assertEqual(data['@graph'][0]['@type'], 'Organization')
+        self.assertEqual(len(descriptions), 8)
+
+    def test_sitemap_is_xml_and_excludes_private_and_unpublished_pages(self):
+        post = BlogPost.objects.create(title='Public news', slug='public-news', excerpt='News.', body='Article.', status='published')
+        draft = BlogPost.objects.create(title='Draft', slug='draft-news', excerpt='Draft.', body='Draft.')
+        scheduled = BlogPost.objects.create(title='Later', slug='later-news', excerpt='Later.', body='Later.', status='published', published_at=timezone.now() + timedelta(days=2))
+        response = self.client.get(reverse('sitemap'))
+        self.assertEqual(response['Content-Type'], 'application/xml')
+        root = ElementTree.fromstring(response.content)
+        urls = [item.text for item in root.findall('{*}url/{*}loc')]
+        self.assertIn('https://edtechub.org' + post.get_absolute_url(), urls)
+        self.assertNotIn('https://edtechub.org' + draft.get_absolute_url(), urls)
+        self.assertNotIn('https://edtechub.org' + scheduled.get_absolute_url(), urls)
+        self.assertFalse(any('/admin/' in url or '/login/' in url or '/dashboard/' in url for url in urls))
+        post.status = 'draft'
+        post.save()
+        self.assertNotContains(self.client.get(reverse('sitemap')), post.get_absolute_url())
+
+    def test_article_structured_data_escapes_script_delimiters(self):
+        post = BlogPost.objects.create(title='A </script> title', slug='safe-json', excerpt='An "excerpt".', body='Article.', status='published')
+        response = self.client.get(post.get_absolute_url())
+        html = response.content.decode()
+        data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html).group(1))
+        article = data['@graph'][1]
+        self.assertEqual(article['@type'], 'BlogPosting')
+        self.assertEqual(article['headline'], post.title)
+        self.assertIn('dateModified', article)
+
+    def test_search_console_verification_is_configurable_and_escaped(self):
+        SiteSetting.objects.create(key='google_site_verification', value='test-token"/><script>')
+        response = self.client.get(reverse('home'))
+        self.assertContains(response, 'name="google-site-verification"')
+        self.assertContains(response, 'test-token&quot;/&gt;&lt;script&gt;')
+
+    def test_blog_pagination_has_its_own_canonical(self):
+        for number in range(10):
+            BlogPost.objects.create(title=f'News {number}', slug=f'news-{number}', excerpt='News.', body='Article.', status='published')
+        response = self.client.get(reverse('blog'), {'page': 2, 'utm_source': 'test'})
+        self.assertContains(response, 'rel="canonical" href="https://edtechub.org/blog/?page=2"')
+
+    def test_robots_lists_sitemap_and_keeps_assets_crawlable(self):
+        response = self.client.get(reverse('robots'))
+        self.assertContains(response, 'Sitemap: https://edtechub.org/sitemap.xml')
+        self.assertContains(response, 'Disallow: /admin/')
+        self.assertNotContains(response, 'Disallow: /static/')
+        for name in ('classmonitor_login', 'classmonitor_dashboard'):
+            self.assertContains(self.client.get(reverse(name)), 'content="noindex, follow"')
