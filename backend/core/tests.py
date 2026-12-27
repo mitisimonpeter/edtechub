@@ -269,3 +269,72 @@ class BlogImageUploadTests(TestCase):
         form = BlogPostAdminForm({**self.data, 'cover_image_url': 'https://example.com/cover.jpg'})
         self.assertTrue(form.is_valid(), form.errors)
         self.assertEqual(form.save().cover_image_src, 'https://example.com/cover.jpg')
+
+
+class RichTextBlogTests(TestCase):
+    def setUp(self):
+        folder = TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        storage = override_settings(MEDIA_ROOT=folder.name, MEDIA_URL='/media/')
+        storage.enable()
+        self.addCleanup(storage.disable)
+        self.editor = get_user_model().objects.create_superuser('rich-editor', '', 'test-password')
+        self.data = {'title': 'Formatted article', 'slug': 'formatted-article', 'excerpt': 'News.',
+                     'body': '<h2>A heading</h2><p>Some <strong>bold</strong> words.</p>',
+                     'body_format': 'html', 'author': 'Edtech Hub Uganda', 'category': 'Company news',
+                     'status': 'published', 'published_at': '2020-01-01 12:00:00'}
+
+    def test_formatted_body_renders_headings_bold_and_inline_images(self):
+        form = BlogPostAdminForm({**self.data, 'body': self.data['body'] + '<p><img src="/media/blog/photo.png" alt="Classroom"></p><p>After the image.</p>'})
+        self.assertTrue(form.is_valid(), form.errors)
+        post = form.save()
+        response = self.client.get(post.get_absolute_url())
+        self.assertContains(response, '<h2>A heading</h2>', html=True)
+        self.assertContains(response, '<strong>bold</strong>', html=True)
+        self.assertContains(response, 'src="/media/blog/photo.png"')
+        self.assertContains(response, 'After the image.')
+
+    def test_existing_plain_text_is_preserved_and_escaped(self):
+        post = BlogPost.objects.create(title='Legacy', slug='legacy', excerpt='News.', body='First paragraph.\n\n<h2>Literal text</h2>', status='published')
+        response = self.client.get(post.get_absolute_url())
+        self.assertContains(response, '<p>First paragraph.</p>', html=True)
+        self.assertContains(response, '&lt;h2&gt;Literal text&lt;/h2&gt;')
+
+    def test_rich_body_removes_scripts_event_handlers_and_dangerous_urls(self):
+        post = BlogPost.objects.create(title='Safe', slug='safe', excerpt='News.', body_format='html',
+            body='<p onclick="alert(1)">Text</p><script>alert(2)</script><img src="data:image/svg+xml,evil" onerror="alert(3)"><a href="javascript:alert(4)">Link</a>')
+        rendered = str(post.rendered_body)
+        for unsafe in ('<script', 'onclick', 'onerror', 'javascript:', 'data:image'):
+            self.assertNotIn(unsafe, rendered)
+        self.assertIn('<p>Text</p>', rendered)
+
+    def test_uploaded_inline_image_is_stored_and_invalid_files_rejected(self):
+        self.client.force_login(self.editor)
+        url = reverse('admin:core_blogpost_upload_image')
+        response = self.client.post(url, {'image': BlogImageUploadTests.image(self)})
+        self.assertEqual(response.status_code, 200)
+        self.assertTrue(response.json()['url'].startswith('/media/blog/'))
+        from django.core.files.storage import default_storage
+        self.assertTrue(default_storage.exists(response.json()['url'].removeprefix('/media/')))
+        response = self.client.post(url, {'image': SimpleUploadedFile('bad.png', b'not an image')})
+        self.assertEqual(response.status_code, 400)
+        self.assertEqual(self.client.get(url).status_code, 405)
+
+    def test_inline_upload_requires_blog_permissions_and_csrf(self):
+        url = reverse('admin:core_blogpost_upload_image')
+        self.assertEqual(self.client.post(url).status_code, 302)
+        staff = get_user_model().objects.create_user('staff', is_staff=True)
+        self.client.force_login(staff)
+        self.assertEqual(self.client.post(url).status_code, 403)
+        from django.test import Client
+        protected = Client(enforce_csrf_checks=True)
+        protected.force_login(self.editor)
+        self.assertEqual(protected.post(url).status_code, 403)
+
+    def test_admin_loads_self_hosted_visual_editor(self):
+        self.client.force_login(self.editor)
+        response = self.client.get(reverse('admin:core_blogpost_add'))
+        self.assertContains(response, 'core/vendor/quill/quill.js')
+        self.assertContains(response, 'class="blog-body-widget"')
+        self.assertContains(response, 'name="body_format"')
+        self.assertContains(response, reverse('admin:core_blogpost_upload_image'))

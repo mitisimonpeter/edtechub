@@ -3,6 +3,9 @@ from django.urls import reverse
 from django.utils import timezone
 from django.core.validators import FileExtensionValidator
 from .uploads import blog_image_path, validate_image_size
+from django.utils.html import linebreaks
+from django.utils.safestring import mark_safe
+from .richtext import sanitize_body
 
 
 class ContactMessage(models.Model):
@@ -44,7 +47,8 @@ class BlogPost(models.Model):
     title = models.CharField(max_length=200)
     slug = models.SlugField(max_length=220, unique=True, help_text='Unique address for this post. Keep it unchanged after publishing.')
     excerpt = models.TextField(max_length=350, help_text='A short introduction shown on the blog page.')
-    body = models.TextField(help_text='Write plain text. Separate paragraphs with a blank line.')
+    body = models.TextField(help_text='Format your article and insert images with the editor toolbar.')
+    body_format = models.CharField(max_length=10, choices=[('plain', 'Plain text'), ('html', 'Formatted text')], default='plain')
     author = models.CharField(max_length=150, default='Edtech Hub Uganda')
     category = models.CharField(max_length=80, default='Company news')
     cover_image = models.ImageField(upload_to=blog_image_path, blank=True,
@@ -72,3 +76,9 @@ class BlogPost(models.Model):
     @property
     def cover_image_src(self):
         return self.cover_image.url if self.cover_image else self.cover_image_url
+
+    @property
+    def rendered_body(self):
+        if self.body_format == 'html':
+            return mark_safe(sanitize_body(self.body))
+        return mark_safe(linebreaks(self.body, autoescape=True))

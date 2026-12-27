@@ -1,0 +1,12 @@
+.blog-body-widget { width: min(950px, 100%); min-width: 0; }
+.blog-visual-editor { display: none; }
+.blog-body-widget.is-ready textarea { display: none; }
+.blog-body-widget.is-ready .blog-visual-editor { display: block; }
+.blog-body-widget .ql-toolbar { background: #f5f7fa; border-radius: 6px 6px 0 0; }
+.blog-body-widget .ql-container { font: 16px/1.7 system-ui, sans-serif; background: white; color: #17202e; }
+.blog-body-widget .ql-editor { min-height: 360px; max-height: 75vh; overflow-y: auto; }
+.blog-body-widget .ql-editor img { max-width: 100%; height: auto; }
+.blog-body-widget .ql-editor p { margin-bottom: 1em; }
+.blog-body-widget .ql-editor h2, .blog-body-widget .ql-editor h3 { background: none; color: #17202e; padding: 0; }
+.blog-editor-status { font-size: 13px; color: var(--body-quiet-color, #555); padding: 10px 0; }
+@media (max-width: 767px) { .blog-body-widget .ql-editor { min-height: 300px; } }

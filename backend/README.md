@@ -23,8 +23,16 @@ Public pages now have separate addresses: `/`, `/about/`, `/solutions/`,
 in `core/templates/core/base.html`, `site_header.html`, and `site_footer.html`.
 
 To publish company blogs, sign in at `/admin/`, open **Blog posts**, and choose
-**Add blog post**. Enter a title, URL slug, excerpt, and article body. Use plain
-text with blank lines between paragraphs. An optional cover image URL and its
+**Add blog post**. Enter a title, URL slug, excerpt, and article body. Use the
+body toolbar for bold text, headings, lists, links, and inline images. To place
+an image after a paragraph, start a new line, click the image toolbar button,
+and choose a JPG, PNG, or WebP file up to 5 MB. Describe it when prompted, wait
+for the upload to finish, then save the post. Existing plain-text articles are
+preserved until edited and saved through the visual editor. The self-hosted
+Quill 2.0.3 editor and BSD license are in `core/static/core/vendor/quill/`.
+Formatted HTML is sanitized on save and display. Inline uploads require an
+authenticated staff account with permission to add or change blog posts.
+An optional cover image URL and its
 description can be added. Posts start as drafts; select **Published** and save
 to make a post visible. A future publication date schedules it for later (the
 admin displays dates in UTC). Keep a published slug unchanged to preserve links.

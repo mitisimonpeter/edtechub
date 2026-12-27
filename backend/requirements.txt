@@ -3,3 +3,4 @@ djangorestframework
 psycopg2-binary
 python-dotenv
 Pillow>=10.4
+bleach>=6.2
