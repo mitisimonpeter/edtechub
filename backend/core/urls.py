@@ -1,7 +1,7 @@
 from django.urls import path
 from django.views.generic import TemplateView
 from .views import classmonitor, classmonitor_dashboard, classmonitor_login, health, home, about, products, solutions, subscribe
-from .views import blog, blog_detail, contact, robots, sitemap
+from .views import blog, blog_detail, contact, robots, sitemap, solution_detail
 
 urlpatterns = [
     path('robots.txt', robots, name='robots'),
@@ -13,6 +13,7 @@ urlpatterns = [
     path('privacy-policy/', TemplateView.as_view(template_name='core/privacy_policy.html'), name='privacy_policy'),
     path('about/', about, name='about'),
     path('solutions/', solutions, name='solutions'),
+    path('solutions/<slug:slug>/', solution_detail, name='solution_detail'),
     path('products/', products, name='products'),
     path('products/ed-classmonitor/', classmonitor, name='classmonitor'),
     path('products/ed-classmonitor/login/', classmonitor_login, name='classmonitor_login'),

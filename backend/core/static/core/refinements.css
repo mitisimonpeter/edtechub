@@ -1,0 +1,27 @@
+/* Shared responsive safeguards; the existing corporate theme remains authoritative. */
+img{max-width:100%}
+main,section,article,aside,nav,form,figure{min-width:0}
+h1,h2,h3,p,a,dt,dd,strong{overflow-wrap:break-word}
+.company-brand{min-width:0}
+.company-brand img{flex-shrink:0}
+.company-nav a{min-height:44px;display:flex;align-items:center}
+.edtech-footer-information{grid-template-columns:repeat(3,minmax(0,1fr))}
+.edtech-footer-information section,.edtech-footer-information nav{min-width:0}
+.edtech-footer a{overflow-wrap:anywhere}
+.edtech-footer-information nav>a{min-height:44px;display:flex;align-items:center}
+.contact-details a,.contact-details .hub-address{overflow-wrap:anywhere}
+.journal-main .journal-read{min-height:44px;display:inline-flex;align-items:center}
+.article-cover{display:block;height:auto;aspect-ratio:3/2}
+.journal-card{display:flex;flex-direction:column}
+.journal-card-copy{display:flex;flex-direction:column;flex:1}
+.journal-card-copy .journal-read{margin-top:auto;padding-top:16px}
+.about-hero-media img{aspect-ratio:3/2;object-fit:cover}
+.hidden-section{opacity:1;transform:none}
+@media(max-width:700px){.journal-main h1{font-size:clamp(2rem,8vw,3rem)}.article-intro{font-size:1.125rem}.article-body{font-size:1.0625rem}.contact-grid{gap:28px}.company-header-inner{gap:6px}.company-nav{gap:2px}.company-nav a{padding-inline:8px}.edtech-footer-information{grid-template-columns:1fr}.profile-grid,.vision-grid,.pillars-grid{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;animation-iteration-count:1!important}}
+.programme-card abbr{text-decoration:none}
+
+.journal-hero-media{margin:0}.journal-hero-media figcaption,.about-hero-media figcaption{font-size:.75rem;color:var(--muted);line-height:1.5;margin-top:8px}
+
+@media(max-width:360px){.company-nav{gap:0}.company-nav a{font-size:13px;padding-inline:6px}.hub-page .carousel-controls{padding:6px;gap:2px}}
+@media(max-width:700px){.about-page .about-hero h1{font-size:clamp(2rem,7vw,2.8rem);line-height:1.16}}

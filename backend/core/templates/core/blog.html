@@ -1,5 +1,5 @@
 {% extends 'core/base.html' %}
-{% load static %}
+{% load static image_tags %}
 {% block title %}Blog{% if page_obj.number > 1 %} - Page {{ page_obj.number }}{% endif %} | Edtech Hub Uganda{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'core/blog.css' %}">{% endblock %}
 {% block content %}
@@ -10,7 +10,7 @@
       <h1>Ideas for a more connected learning future.</h1>
       <p>Company news, practical insights, and stories from our work in digital education.</p>
     </div>
-    <img src="{% static 'core/images/collaborative-computer-learning.jpg' %}" alt="Students learning together in a computer classroom" width="600" height="400">
+    <figure class="journal-hero-media">{% responsive_image 'digital-learning' 'Illustrative scene of collaborative digital learning' sizes="(max-width: 700px) 100vw, 600px" loading="eager" priority="high" %}<figcaption>Illustrative digital learning scene.</figcaption></figure>
   </section>
   <section class="journal-section" aria-labelledby="articles-heading">
     <div class="journal-section-heading"><h2 id="articles-heading">Latest articles</h2><span>From Edtech Hub Uganda</span></div>

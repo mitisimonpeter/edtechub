@@ -2,15 +2,15 @@
 <a class="site-skip" href="#main-content">Skip to content</a>
 <header class="company-header">
   <div class="company-header-inner">
-    <a class="company-brand" href="{% url 'home' %}" aria-label="Edtech Hub Uganda home">
-      <img src="{% static 'core/images/edtech-hub-logo-mark.png' %}" alt="" width="46" height="46">
-      <span>Edtech Hub Uganda</span>
+    <a class="company-brand" href="{% url 'home' %}" aria-label="{{ company.brand }} home">
+      <img src="{% static 'core/images/edtech-hub-logo-mark-96.webp' %}" srcset="{% static 'core/images/edtech-hub-logo-mark-96.webp' %} 96w, {% static 'core/images/edtech-hub-logo-mark-192.webp' %} 192w" sizes="46px" alt="" width="46" height="46">
+      <span>{{ company.brand }}</span>
     </a>
     <nav class="company-nav" aria-label="Primary navigation">
       {% with current=request.resolver_match.url_name %}
       <a href="{% url 'home' %}"{% if current == 'home' %} aria-current="page"{% endif %}>Home</a>
       <a href="{% url 'about' %}"{% if current == 'about' %} aria-current="page"{% endif %}>About</a>
-      <a href="{% url 'solutions' %}"{% if current == 'solutions' %} aria-current="page"{% endif %}>Solutions</a>
+      <a href="{% url 'solutions' %}"{% if current == 'solutions' or current == 'solution_detail' %} aria-current="page"{% endif %}>Solutions</a>
       <a href="{% url 'blog' %}"{% if current == 'blog' or current == 'blog_detail' %} aria-current="page"{% endif %}>Blog</a>
       <a href="{% url 'contact' %}"{% if current == 'contact' %} aria-current="page"{% endif %}>Contact</a>
       {% endwith %}

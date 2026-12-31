@@ -1,8 +1,8 @@
 <footer class="edtech-footer">
   <div class="edtech-footer-information">
-    <section aria-labelledby="footer-about"><h2 id="footer-about">Edtech Hub Uganda</h2><p>Inclusive digital education, practical skills, and technology for schools and communities.</p></section>
-    <nav aria-label="Explore programmes"><h2>Explore our work</h2><a href="{% url 'solutions' %}#sindra">SINDRA</a><a href="{% url 'solutions' %}#tech-for-her">Tech for Her</a><a href="{% url 'solutions' %}#teacher-ade">Teacher Ade</a><a href="{% url 'solutions' %}#ed-classmonitor">ED ClassMonitor</a><a href="{% url 'solutions' %}#gronera">Gronera</a><a href="{% url 'solutions' %}#edsacco">EDSACCO</a></nav>
-    <section aria-labelledby="footer-contact"><h2 id="footer-contact">Find us</h2>{% include 'core/address.html' %}<p><a href="mailto:info@edtechub.org">info@edtechub.org</a><br><a href="tel:+256787574464">+256 787 574 464</a></p></section>
+    <section aria-labelledby="footer-about"><h2 id="footer-about">{{ company.name }}</h2><p>Inclusive digital education, practical skills, and technology for schools and communities.</p></section>
+    <nav aria-label="Explore programmes"><h2>Explore our work</h2><a href="{% url 'solutions' %}#sindra">SINDRA</a><a href="{% url 'solutions' %}#tech-for-her">Tech for Her</a><a href="{% url 'solutions' %}#teacher-ade">Teacher Ade</a><a href="{% url 'solutions' %}#ed-classmonitor">ED ClassMonitor</a><a href="{% url 'solutions' %}#gronera">Gronera</a><a href="{% url 'solution_detail' 'gronera-bridge' %}">Gronera Bridge</a><a href="{% url 'solutions' %}#edsacco">EDSACCO</a></nav>
+    <section aria-labelledby="footer-contact"><h2 id="footer-contact">Find us</h2>{% include 'core/address.html' %}<p><a href="mailto:{{ company.email }}">{{ company.email }}</a><br><a href="tel:{{ company.phone_href }}">{{ company.phone }}</a><br><a href="tel:{{ company.alternative_phone_href }}">{{ company.alternative_phone }}</a><br><a href="{{ company.whatsapp_url }}">WhatsApp</a></p></section>
   </div>
   <nav class="edtech-footer-links" aria-label="Quick links">
     <a href="{% url 'home' %}">Home</a>

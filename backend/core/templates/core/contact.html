@@ -11,12 +11,12 @@
   </section>
   <div class="contact-grid">
     <aside class="contact-details">
-      <h2>Edtech Hub Uganda</h2>
+      <h2>{{ company.name }}</h2>
       {% include 'core/address.html' %}
       <dl>
-        <dt>Email</dt><dd><a href="mailto:info@edtechub.org">info@edtechub.org</a></dd>
-        <dt>Phone / WhatsApp</dt><dd><a href="tel:+256787574464">+256 787 574 464</a><br><a href="tel:+256742965767">+256 742 965 767</a></dd>
-      </dl>
+        <dt>Email</dt><dd><a href="mailto:{{ company.email }}">{{ company.email }}</a></dd>
+        <dt>Primary phone</dt><dd><a href="tel:{{ company.phone_href }}">{{ company.phone }}</a></dd><dt>Alternative phone</dt><dd><a href="tel:{{ company.alternative_phone_href }}">{{ company.alternative_phone }}</a></dd>
+      <dt>WhatsApp</dt><dd><a href="{{ company.whatsapp_url }}">Chat with our team</a></dd></dl>
       <a class="journal-read" href="{% url 'home' %}#newsletter">Subscribe to company updates &rarr;</a>
     </aside>
     <section class="contact-panel" aria-labelledby="message-heading">

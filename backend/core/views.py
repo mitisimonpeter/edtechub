@@ -10,10 +10,14 @@ from .forms import ContactForm, NewsletterSignupForm
 from .models import BlogPost, NewsletterSubscriber
 from .seo import PUBLIC_PAGES, SITE_URL
 from .programmes import PROGRAMMES, GALLERY
+from .solution_catalogue import BY_SLUG, CATEGORIES
+from .company import COMPANY
+from django.http import Http404
 
 
 def sitemap(request):
     entries = [{'location': SITE_URL + reverse(name)} for name in PUBLIC_PAGES]
+    entries.extend({'location': SITE_URL + reverse('solution_detail', args=[item['slug']])} for item in PROGRAMMES)
     entries.extend({'location': SITE_URL + post.get_absolute_url(), 'lastmod': post.updated_at.isoformat()}
                    for post in BlogPost.objects.published().only('slug', 'updated_at'))
     return render(request, 'core/sitemap.xml', {'entries': entries}, content_type='application/xml')
@@ -46,7 +50,7 @@ def contact(request):
     form = ContactForm(request.POST if request.method == 'POST' else None, initial=initial)
     if request.method == 'POST' and form.is_valid():
         form.save()
-        messages.success(request, 'Thank you. Your message has been received by Edtech Hub Uganda.')
+        messages.success(request, f"Thank you. Your message has been received by {COMPANY['name']}.")
         return redirect('contact')
     return render(request, 'core/contact.html', {'form': form})
 
@@ -56,7 +60,18 @@ def about(request):
 
 
 def solutions(request):
-    return render(request, 'core/solutions.html', {'programmes': PROGRAMMES})
+    return render(request, 'core/solutions.html', {'programmes': PROGRAMMES, 'categories': CATEGORIES})
+
+
+def solution_detail(request, slug):
+    programme = BY_SLUG.get(slug)
+    if programme is None:
+        raise Http404('Solution not found')
+    return render(request, 'core/solution_detail.html', {
+        'programme': programme,
+        'related': [BY_SLUG[key] for key in programme['related']],
+        'category_name': dict(CATEGORIES)[programme['category']],
+    })
 
 
 def products(request):
@@ -64,15 +79,15 @@ def products(request):
 
 
 def classmonitor(request):
-    return render(request, 'core/classmonitor.html')
+    return redirect('solution_detail', slug='ed-classmonitor', permanent=True)
 
 
 def classmonitor_login(request):
-    return render(request, 'core/classmonitor_login.html')
+    return redirect('https://classmonitor.edtechub.org/')
 
 
 def classmonitor_dashboard(request):
-    return render(request, 'core/classmonitor_dashboard.html')
+    return redirect('https://classmonitor.edtechub.org/')
 
 
 def health(request):

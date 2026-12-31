@@ -1,19 +1,26 @@
-{% load static %}
+{% load static image_tags %}
 <div class="programme-grid">
   {% for programme in programmes %}
   <article class="programme-card" id="{{ programme.slug }}" data-category="{{ programme.category }}">
-    {% if programme.image %}
-    <img src="{% static 'core/images/programmes/' %}{{ programme.image }}.webp" alt="Illustrative scene for {{ programme.title }}" width="768" height="512" loading="lazy" decoding="async">
+    {% if programme.screenshot %}
+    {% if forloop.first and not compact %}
+    {% responsive_image programme.slug programme.title sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px" kind="screenshot" css="solution-screenshot" loading="eager" priority="high" %}
     {% else %}
-    <div class="assessment-visual" aria-hidden="true"><span>SINDRA</span><div><span>School needs</span><span>Digital readiness</span><span>Next steps</span></div></div>
+    {% responsive_image programme.slug programme.title sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px" kind="screenshot" css="solution-screenshot" %}
+    {% endif %}
+    {% else %}
+    {% responsive_image programme.image 'Illustrative programme photograph' sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 400px" %}
     {% endif %}
     <div class="programme-copy">
-      <p class="hub-eyebrow">{{ programme.audience }}</p>
-      <h3>{{ programme.title }}</h3>
-      {% if programme.subtitle %}<p class="programme-subtitle">{{ programme.subtitle }}</p>{% endif %}
+      <h3>{% if programme.subtitle %}<abbr title="{{ programme.subtitle }}">{{ programme.title }}</abbr>{% else %}{{ programme.title }}{% endif %}</h3>
+      {% if compact %}
+      <p>{{ programme.short }}</p>
+      {% else %}
+      <p class="programme-subtitle">{{ programme.headline }}</p>
       <p>{{ programme.description }}</p>
       <ul>{% for feature in programme.features %}<li>{{ feature }}</li>{% endfor %}</ul>
-      <a class="hub-text-link" href="{% url 'contact' %}?programme={{ programme.slug }}">Enquire about this programme <span aria-hidden="true">&rarr;</span></a>
+      {% endif %}
+      <a class="button secondary" href="{% url 'solution_detail' programme.slug %}">Learn more<span class="hub-sr-only"> about {{ programme.title }}</span> <span aria-hidden="true">&rarr;</span></a>
     </div>
   </article>
   {% endfor %}

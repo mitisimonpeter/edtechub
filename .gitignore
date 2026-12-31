@@ -22,3 +22,9 @@ frontend/.next
 /backend/runserver.*.log
 /backend/staticfiles/
 /backend/media/
+
+/tmp/
+
+/output/qa/
+
+/output/releases/

@@ -1,5 +1,7 @@
-SITE_URL = 'https://edtechub.org'
-COMPANY_NAME = 'Edtech Hub Uganda'
+from .company import COMPANY
+
+SITE_URL = COMPANY['website'].rstrip('/')
+COMPANY_NAME = COMPANY['brand']
 
 PAGES = {
     'home': ('Edtech Hub Uganda | Skills, Learning & Digital Opportunity', 'AI education, digital literacy, teacher training, and education technology for schools and communities in Uganda.'),
@@ -8,7 +10,6 @@ PAGES = {
     'blog': ('Blog | Edtech Hub Uganda', 'Company news, classroom ideas, and stories about digital education from Edtech Hub Uganda.'),
     'contact': ('Contact | Edtech Hub Uganda', 'Contact Edtech Hub Uganda in Namaliga West, Bombo Town Council, Luweero District about school technology, pilot programs, digital learning, and partnerships.'),
     'privacy_policy': ('Privacy Policy | Edtech Hub Uganda', 'Learn how Edtech Hub Uganda handles newsletter subscriptions, contact enquiries, and child safeguarding.'),
-    'classmonitor': ('ED ClassMonitor | Classroom Intelligence Platform', 'Explore ED ClassMonitor, a classroom intelligence platform for school attendance, learning progress, and school operations.'),
 }
 
 PUBLIC_PAGES = tuple(PAGES)

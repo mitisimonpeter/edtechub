@@ -1,36 +1,5 @@
-"""Shared programme content for the home and solutions pages."""
-
-PROGRAMMES = [
-    {'slug': 'digital-learning', 'title': 'AI-supported Learning & School Management',
-     'audience': 'For learners and schools', 'image': 'digital-learning',
-     'description': 'Personalised practice, curriculum-aligned resources, and classroom records that help learners progress and teachers identify where support is needed.',
-     'features': ['Adaptive practice and learning resources', 'Attendance, assessment, and progress reporting', 'School and parent communication']},
-    {'slug': 'youth-skilling', 'title': 'Youth Skilling & Innovation Hubs',
-     'audience': 'For young people', 'image': 'youth-innovation',
-     'description': 'Practical technology training that connects learning with useful projects, entrepreneurship, and preparation for digital work.',
-     'features': ['Coding, web and app development', 'Design, animation, and content creation', 'Freelancing, business skills, and mentorship']},
-    {'slug': 'tech-for-her', 'title': 'Tech for Her', 'subtitle': 'Technology for the Girl Child',
-     'audience': 'For girls and young women', 'image': 'tech-for-her',
-     'description': 'Creating space for girls and young women to build digital confidence, explore technology, and take part in the digital future.',
-     'features': ['Digital literacy and practical technology skills', 'Encouragement to explore STEM', 'Enquire about participation and partnerships']},
-    {'slug': 'sindra', 'title': 'SINDRA',
-     'subtitle': 'School Institutional Needs and Digital Readiness Assessment',
-     'audience': 'For school leaders and institutions', 'image': 'sindra-assessment',
-     'description': "Understand your school's institutional needs and digital readiness before planning the next step in its technology journey.",
-     'features': ['School institutional needs assessment', 'Digital readiness assessment', 'A starting point for transformation planning']},
-    {'slug': 'connectivity', 'title': 'Affordable Internet & Digital Devices',
-     'audience': 'For schools and communities', 'image': 'school-connectivity',
-     'description': 'Helping schools plan practical access to technology through internet connectivity, learning devices, and offline learning resources.',
-     'features': ['School networks and community connectivity', 'Tablets, laptops, and shared-device learning', 'Preloaded content and offline learning support']},
-    {'slug': 'digital-content', 'title': 'Localised Digital Content & Early Learning',
-     'audience': 'For learners, teachers, and content creators', 'image': 'early-learning',
-     'description': 'Locally relevant learning materials that make lessons more engaging, with particular attention to early childhood literacy, numeracy, and creativity.',
-     'features': ['Digital storybooks, quizzes, and workbooks', 'Learning games, animations, and STEM activities', 'Local-language and curriculum-aligned resources']},
-    {'slug': 'teacher-support', 'title': 'Teacher Training & IT Support',
-     'audience': 'For educators and school teams', 'image': 'teacher-training',
-     'description': 'Supporting teachers to use technology in everyday lessons, with technical help that keeps school systems and equipment working.',
-     'features': ['Digital literacy and classroom technology workshops', 'School websites, portals, and custom systems', 'Installation, maintenance, and ongoing IT support']},
-]
+"""Shared hero scenes and approved programme catalogue."""
+from .solution_catalogue import SOLUTIONS as PROGRAMMES
 
 GALLERY = [
     {'image': 'digital-learning', 'caption': 'Digital confidence starts with hands-on learning.', 'alt': 'Illustrative scene of a Ugandan facilitator helping young adults learn with laptops'},
@@ -76,11 +45,3 @@ HERO_CONTENT = {
 
 for scene in GALLERY:
     scene['label'], scene['heading'], scene['description'], scene['target'], scene['button'] = HERO_CONTENT[scene['image']]
-
-PROGRAMME_CATEGORIES = {
-    'digital-learning': 'learning', 'digital-content': 'learning',
-    'youth-skilling': 'skills', 'tech-for-her': 'skills',
-    'sindra': 'schools', 'connectivity': 'schools', 'teacher-support': 'schools',
-}
-for programme in PROGRAMMES:
-    programme['category'] = PROGRAMME_CATEGORIES[programme['slug']]

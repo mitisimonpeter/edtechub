@@ -1,0 +1,7 @@
+# Review before deployment. Merge only into MEDIA_ROOT/blog/derived/.htaccess.
+# Derived names use the unique uploaded image name and are never overwritten.
+<IfModule mod_headers.c>
+  <FilesMatch "\.webp$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

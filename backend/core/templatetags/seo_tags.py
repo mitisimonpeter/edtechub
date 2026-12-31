@@ -5,6 +5,7 @@ from django.core.serializers.json import DjangoJSONEncoder
 from django.utils.safestring import mark_safe
 
 from core.models import SiteSetting
+from core.company import COMPANY
 from core.seo import COMPANY_NAME, PAGES, SITE_URL
 
 register = template.Library()
@@ -21,13 +22,18 @@ def seo_metadata(context):
     if name == 'blog' and page and page.number > 1:
         canonical += f'?page={page.number}'
         title = f'Blog - Page {page.number} | {COMPANY_NAME}'
+    programme = context.get('programme')
+    if programme and name == 'solution_detail':
+        title = programme['title'] + ' | ' + COMPANY_NAME
+        description = programme['short']
     image = SITE_URL + '/static/core/images/programmes/digital-learning.webp'
     organization = {
         '@type': 'Organization', '@id': SITE_URL + '/#organization',
-        'name': COMPANY_NAME, 'url': SITE_URL + '/',
+        'name': COMPANY['name'], 'alternateName': COMPANY['brand'], 'url': COMPANY['website'],
         'logo': SITE_URL + '/static/core/images/edtech-hub-logo.png',
-        'email': 'info@edtechub.org', 'telephone': '+256787574464',
-        'address': {'@type': 'PostalAddress', 'streetAddress': 'Namaliga West, Katikamu South Constituency', 'addressLocality': 'Bombo Town Council', 'addressRegion': 'Luweero District, Central Uganda', 'addressCountry': 'UG'},
+        'email': COMPANY['email'], 'telephone': COMPANY['phone_href'],
+        'contactPoint': [{'@type': 'ContactPoint', 'contactType': 'customer enquiries', 'telephone': COMPANY['alternative_phone_href'], 'email': COMPANY['email']}],
+        'address': {'@type': 'PostalAddress', 'streetAddress': COMPANY['street'] + ', ' + COMPANY['constituency'], 'addressLocality': COMPANY['town'], 'addressRegion': COMPANY['district'] + ', ' + COMPANY['region'], 'addressCountry': 'UG'},
     }
     graph = [organization]
     if post and name == 'blog_detail':

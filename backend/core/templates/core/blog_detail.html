@@ -1,5 +1,5 @@
 {% extends 'core/base.html' %}
-{% load static %}
+{% load static image_tags %}
 {% block title %}{{ post.title }} | Edtech Hub Uganda{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'core/blog.css' %}">{% endblock %}
 {% block content %}
@@ -12,7 +12,7 @@
       <p class="article-intro">{{ post.excerpt }}</p>
       <div class="journal-meta"><span>By {{ post.author }}</span><time datetime="{{ post.published_at|date:'c' }}">{{ post.published_at|date:'j F Y' }}</time></div>
     </header>
-    {% if post.cover_image_src %}<img class="article-cover" src="{{ post.cover_image_src }}" alt="{{ post.cover_image_alt }}" decoding="async">{% endif %}
+    {% if post.cover_image_src %}{% editorial_image post css="article-cover" loading="eager" sizes="(max-width: 950px) 100vw, 900px" %}{% endif %}
     <div class="article-body">{{ post.rendered_body }}</div>
     <footer class="article-footer"><p>Continue exploring ideas and updates from Edtech Hub Uganda.</p><a class="journal-button" href="{% url 'blog' %}">More from the blog &rarr;</a></footer>
   </article>

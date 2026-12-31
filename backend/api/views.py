@@ -3,6 +3,7 @@ from rest_framework.response import Response
 from rest_framework import status
 from .serializers import ContactSerializer
 from core.models import SiteSetting
+from core.company import COMPANY
 
 
 class SiteInfo(APIView):
@@ -15,6 +16,7 @@ class SiteInfo(APIView):
         # allow override via SiteSetting entries
         for s in SiteSetting.objects.all():
             data[s.key] = s.value
+        data.update({key: COMPANY[key] for key in ('name', 'email', 'phone', 'alternative_phone', 'whatsapp_url', 'address', 'website')})
         return Response(data)
 
 

@@ -1,4 +1,5 @@
-{% load static seo_tags %}
+{% load static seo_tags company_tags %}
+{% company_info as company %}
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,11 +7,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{% block title %}Edtech Hub Uganda{% endblock %}</title>
   {% seo_metadata %}
-  <link rel="icon" type="image/png" href="{% static 'core/images/edtech-hub-logo-mark.png' %}">
+  <link rel="icon" type="image/png" href="{% static 'core/images/favicon-32.png' %}">
   <link rel="stylesheet" href="{% static 'core/styles.css' %}">
   <link rel="stylesheet" href="{% static 'core/site-footer.css' %}">
   {% block extra_head %}{% endblock %}
   <link rel="stylesheet" href="{% static 'core/site-navigation.css' %}">
+  <link rel="stylesheet" href="{% static 'core/refinements.css' %}?v=20261231-r1">
 </head>
 <body class="{% block body_class %}{% endblock %}">
   {% include 'core/site_header.html' %}

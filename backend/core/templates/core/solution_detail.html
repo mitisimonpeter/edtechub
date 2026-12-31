@@ -1,0 +1,32 @@
+{% extends 'core/base.html' %}
+{% load static image_tags %}
+{% block title %}{{ programme.title }} | Edtech Hub Uganda{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'core/landing.css' %}?v=20261231-r1">{% endblock %}
+{% block content %}
+<main id="main-content" class="hub-page">
+  <section class="hub-wrap hub-section solution-detail-hero">
+    <div>
+      <a class="hub-text-link" href="{% url 'solutions' %}">&larr; All solutions</a>
+      <p class="hub-eyebrow">{{ category_name }}</p>
+      <h1>{{ programme.title }}</h1>
+      {% if programme.subtitle %}<p class="programme-subtitle">{{ programme.subtitle }}</p>{% endif %}
+      {% if programme.subtitle != programme.headline|cut:"." %}<p class="hub-lead">{{ programme.headline }}</p>{% endif %}
+      <p>{{ programme.description }}</p>
+      <div class="hub-actions">
+        {% if programme.platform_verified %}<a class="button primary" href="{{ programme.platform }}">Explore platform &rarr;</a>{% endif %}
+        <a class="button {% if programme.platform_verified %}secondary{% else %}primary{% endif %}" href="{% url 'contact' %}?programme={{ programme.slug }}">Enquire about {{ programme.title }}</a>
+      </div>
+    </div>
+    <figure>
+      {% if programme.screenshot %}{% responsive_image programme.slug programme.title sizes="(max-width: 760px) 100vw, 600px" loading="eager" priority="high" kind="screenshot" %}<figcaption>Public {{ programme.title }} interface.</figcaption>
+      {% else %}{% responsive_image programme.image 'Illustrative scene for this programme' sizes="(max-width: 760px) 100vw, 600px" loading="eager" priority="high" %}<figcaption>Illustrative generated photography.</figcaption>{% endif %}
+    </figure>
+  </section>
+  <section class="hub-wrap hub-section solution-detail-information">
+    <div><h2>What it supports</h2><ul class="hub-feature-list">{% for benefit in programme.features %}<li>{{ benefit }}</li>{% endfor %}</ul></div>
+    <div><h2>Who it serves</h2><p>{{ programme.audience }}.</p><p>Discuss your needs, scope, requirements, and next steps with our team. Availability, costs, and participation requirements are confirmed for your enquiry.</p></div>
+  </section>
+  {% if programme.slug == 'software-development' %}<section class="hub-section hub-wrap programme-catalogue" id="service-catalogue"><h2>Services in detail</h2><details><summary>Browse the full platform, content, device, and support catalogue</summary>{% include 'core/programme_catalogue.html' %}</details></section>{% endif %}
+  <section class="hub-wrap hub-section"><h2>Related solutions</h2><div class="related-solutions">{% for item in related %}<a href="{% url 'solution_detail' item.slug %}"><strong>{{ item.title }}</strong><span>{{ item.short }}</span><span class="hub-text-link">Explore &rarr;</span></a>{% endfor %}</div></section>
+</main>
+{% endblock %}
