@@ -38,7 +38,7 @@ class RefinementTests(TestCase):
             self.assertEqual(post.cover_image.name, name)
 
     def test_catalogue_contains_all_required_solutions_with_concise_copy(self):
-        required = {'teacher-ade', 'ed-classmonitor', 'sindra', 'tech-for-her', 'hertech-fellowship',
+        required = {'teacher-ade', 'ed-classmonitor', 'sindra', 'tech-for-her',
                     'edtech-clubs', 'gronera', 'gronera-bridge', 'edsacco', 'it-managed-services',
                     'ai-machine-learning', 'technology-innovation', 'solar-classrooms',
                     'teacher-support', 'software-development', 'connectivity'}
@@ -125,3 +125,8 @@ class RefinementTests(TestCase):
             assets.append(finders.find('core/images/' + folder + '/' + name + '-480.webp'))
         hashes = [sha256(open(path, 'rb').read()).hexdigest() for path in assets]
         self.assertEqual(len(hashes), len(set(hashes)))
+
+    def test_removed_fellowship_is_not_promoted_and_old_link_redirects(self):
+        self.assertNotContains(self.client.get('/solutions/'), 'HerTech Fellowship')
+        self.assertNotContains(self.client.get('/'), 'HerTech Fellowship')
+        self.assertRedirects(self.client.get('/solutions/hertech-fellowship/'), '/solutions/', status_code=301)

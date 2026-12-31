@@ -64,6 +64,8 @@ def solutions(request):
 
 
 def solution_detail(request, slug):
+    if slug == 'hertech-fellowship':
+        return redirect('solutions', permanent=True)
     programme = BY_SLUG.get(slug)
     if programme is None:
         raise Http404('Solution not found')
