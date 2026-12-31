@@ -1,5 +1,6 @@
 from django.test import TestCase
 from django.urls import reverse
+from django.utils.html import escape
 from django.utils import timezone
 from datetime import timedelta
 from django.contrib.auth import get_user_model
@@ -55,15 +56,45 @@ class NewsletterSignupTests(TestCase):
 
 class CompanyPageTests(TestCase):
     def test_public_pages_share_navigation_and_footer(self):
-        for name in ('home', 'about', 'solutions', 'products', 'blog', 'contact', 'privacy_policy'):
+        for name in ('home', 'about', 'solutions', 'blog', 'contact', 'privacy_policy'):
             with self.subTest(page=name):
                 response = self.client.get(reverse(name))
                 self.assertEqual(response.status_code, 200)
                 self.assertContains(response, 'aria-label="Primary navigation"', count=1)
                 self.assertContains(response, 'id="main-content"', count=1)
                 self.assertContains(response, 'class="edtech-footer"', count=1)
-                for link in ('about', 'solutions', 'products', 'blog', 'contact'):
+                for link in ('about', 'solutions', 'blog', 'contact'):
                     self.assertContains(response, f'href="{reverse(link)}"')
+
+    def test_products_redirects_to_solutions(self):
+        self.assertRedirects(self.client.get(reverse('products')), reverse('solutions'), status_code=301)
+        self.assertNotContains(self.client.get(reverse('home')), 'href="/products/"')
+        self.assertNotContains(self.client.get(reverse('sitemap')), '<loc>https://edtechub.org/products/</loc>')
+
+    def test_programmes_and_platforms_are_present_on_home_and_solutions(self):
+        from .programmes import PROGRAMMES
+        for name in ('home', 'solutions'):
+            response = self.client.get(reverse(name))
+            for programme in PROGRAMMES:
+                self.assertContains(response, escape(programme['title']))
+            for title in ('Technology for the Girl Child', 'School Institutional Needs and Digital Readiness Assessment', 'Tr. Ade', 'ED ClassMonitor', 'Gronera', 'EDSACCO'):
+                self.assertContains(response, title)
+
+    def test_contact_address_is_consistent(self):
+        for name in ('home', 'contact'):
+            response = self.client.get(reverse(name))
+            for part in ('Namaliga West', 'Bombo Town Council', 'Katikamu South Constituency', 'Luweero District', 'Central Uganda'):
+                self.assertContains(response, part)
+            self.assertNotContains(response, 'Kampala')
+
+    def test_programme_images_exist_and_carousel_is_available(self):
+        from django.contrib.staticfiles import finders
+        from .programmes import GALLERY
+        for scene in GALLERY:
+            self.assertIsNotNone(finders.find(f"core/images/programmes/{scene['image']}.webp"))
+        response = self.client.get(reverse('home'))
+        self.assertContains(response, 'aria-roledescription="slide"', count=len(GALLERY))
+        self.assertContains(response, 'aria-label="Pause slideshow"')
 
     def test_contact_message_is_saved_and_refresh_does_not_resubmit(self):
         response = self.client.post(reverse('contact'), {
@@ -158,7 +189,7 @@ class BlogTests(TestCase):
 class SearchEngineTests(TestCase):
     def test_public_pages_have_canonical_unique_metadata_and_valid_json_ld(self):
         descriptions = set()
-        for name in ('home', 'about', 'solutions', 'products', 'blog', 'contact', 'privacy_policy', 'classmonitor'):
+        for name in ('home', 'about', 'solutions', 'blog', 'contact', 'privacy_policy', 'classmonitor'):
             response = self.client.get(reverse(name), {'utm_source': 'test'})
             html = response.content.decode()
             self.assertContains(response, f'<link rel="canonical" href="https://edtechub.org{reverse(name)}">')
@@ -167,7 +198,7 @@ class SearchEngineTests(TestCase):
             descriptions.add(description)
             data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', html).group(1))
             self.assertEqual(data['@graph'][0]['@type'], 'Organization')
-        self.assertEqual(len(descriptions), 8)
+        self.assertEqual(len(descriptions), 7)
 
     def test_sitemap_is_xml_and_excludes_private_and_unpublished_pages(self):
         post = BlogPost.objects.create(title='Public news', slug='public-news', excerpt='News.', body='Article.', status='published')

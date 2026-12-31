@@ -21,13 +21,13 @@ def seo_metadata(context):
     if name == 'blog' and page and page.number > 1:
         canonical += f'?page={page.number}'
         title = f'Blog - Page {page.number} | {COMPANY_NAME}'
-    image = SITE_URL + '/static/core/images/collaborative-computer-learning.jpg'
+    image = SITE_URL + '/static/core/images/programmes/digital-learning.webp'
     organization = {
         '@type': 'Organization', '@id': SITE_URL + '/#organization',
         'name': COMPANY_NAME, 'url': SITE_URL + '/',
         'logo': SITE_URL + '/static/core/images/edtech-hub-logo.png',
         'email': 'info@edtechub.org', 'telephone': '+256787574464',
-        'address': {'@type': 'PostalAddress', 'addressLocality': 'Kampala', 'addressCountry': 'UG'},
+        'address': {'@type': 'PostalAddress', 'streetAddress': 'Namaliga West, Katikamu South Constituency', 'addressLocality': 'Bombo Town Council', 'addressRegion': 'Luweero District, Central Uganda', 'addressCountry': 'UG'},
     }
     graph = [organization]
     if post and name == 'blog_detail':

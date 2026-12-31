@@ -1,0 +1,20 @@
+{% load static %}
+<div class="programme-grid">
+  {% for programme in programmes %}
+  <article class="programme-card" id="{{ programme.slug }}" data-category="{{ programme.category }}">
+    {% if programme.image %}
+    <img src="{% static 'core/images/programmes/' %}{{ programme.image }}.webp" alt="Illustrative scene for {{ programme.title }}" width="768" height="512" loading="lazy" decoding="async">
+    {% else %}
+    <div class="assessment-visual" aria-hidden="true"><span>SINDRA</span><div><span>School needs</span><span>Digital readiness</span><span>Next steps</span></div></div>
+    {% endif %}
+    <div class="programme-copy">
+      <p class="hub-eyebrow">{{ programme.audience }}</p>
+      <h3>{{ programme.title }}</h3>
+      {% if programme.subtitle %}<p class="programme-subtitle">{{ programme.subtitle }}</p>{% endif %}
+      <p>{{ programme.description }}</p>
+      <ul>{% for feature in programme.features %}<li>{{ feature }}</li>{% endfor %}</ul>
+      <a class="hub-text-link" href="{% url 'contact' %}?programme={{ programme.slug }}">Enquire about this programme <span aria-hidden="true">&rarr;</span></a>
+    </div>
+  </article>
+  {% endfor %}
+</div>

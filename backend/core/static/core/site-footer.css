@@ -32,3 +32,11 @@
 .edtech-footer p {
   margin: .85rem 0 0;
 }
+
+.edtech-footer-information { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2.5rem; max-width: 1200px; margin: 0 auto 2rem; text-align: left; padding: 1rem 1rem 2rem; border-bottom: 1px solid rgba(255,255,255,.13); line-height: 1.8; }
+.edtech-footer-information h2 { color: #e4eef9; font-size: 1rem; margin: 0 0 .75rem; }
+.edtech-footer-information nav > a { display: block; width: fit-content; padding: .2rem 0; }
+.edtech-footer-information a:hover { text-decoration: underline; }
+.edtech-footer-information a:focus-visible { outline: 2px solid #8ee7dd; outline-offset: 3px; }
+.edtech-footer-information address { font-style: normal; }
+@media (max-width: 650px) { .edtech-footer-information { grid-template-columns: 1fr; gap: 1.5rem; } }

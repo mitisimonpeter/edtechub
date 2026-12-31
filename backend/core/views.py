@@ -9,6 +9,7 @@ from django.views.decorators.http import require_POST
 from .forms import ContactForm, NewsletterSignupForm
 from .models import BlogPost, NewsletterSubscriber
 from .seo import PUBLIC_PAGES, SITE_URL
+from .programmes import PROGRAMMES, GALLERY
 
 
 def sitemap(request):
@@ -26,7 +27,7 @@ def robots(request):
 
 
 def home(request):
-    return render(request, 'core/index.html', {'latest_posts': BlogPost.objects.published()[:3]})
+    return render(request, 'core/index.html', {'latest_posts': BlogPost.objects.published()[:3], 'programmes': PROGRAMMES, 'gallery': GALLERY})
 
 
 def blog(request):
@@ -40,7 +41,9 @@ def blog_detail(request, slug):
 
 
 def contact(request):
-    form = ContactForm(request.POST if request.method == 'POST' else None)
+    programme = next((item for item in PROGRAMMES if item['slug'] == request.GET.get('programme')), None)
+    initial = {'message': f"I would like to learn more about {programme['title']}.\n\n"} if programme else None
+    form = ContactForm(request.POST if request.method == 'POST' else None, initial=initial)
     if request.method == 'POST' and form.is_valid():
         form.save()
         messages.success(request, 'Thank you. Your message has been received by Edtech Hub Uganda.')
@@ -53,11 +56,11 @@ def about(request):
 
 
 def solutions(request):
-    return render(request, 'core/solutions.html')
+    return render(request, 'core/solutions.html', {'programmes': PROGRAMMES})
 
 
 def products(request):
-    return render(request, 'core/products.html')
+    return redirect('solutions', permanent=True)
 
 
 def classmonitor(request):
