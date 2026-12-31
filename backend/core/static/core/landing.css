@@ -114,4 +114,45 @@
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.hub-page *, .hub-page *::before,.hub-page *::after{animation:none!important;transition:none!important}}
 
 .filter-buttons{display:flex;flex-wrap:wrap;gap:10px}.programme-filter-select{display:none}
+/* Each homepage chapter stays together; long collections move horizontally. */
+:root{--site-header-height:79px}
+html.screen-layout{scroll-padding-top:var(--site-header-height);scroll-snap-type:y proximity}
+.hub-home .screen-section{min-height:calc(100svh - var(--site-header-height));box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-margin-top:var(--site-header-height);padding-block:clamp(24px,4svh,48px);break-inside:avoid}
+.hub-home .hub-about,.hub-home .hub-faq,.hub-home .flagship-grid{display:grid;align-content:center}
+.hub-home .hub-slide-copy{min-height:calc(100svh - var(--site-header-height) - 112px);padding-block:24px}
+.hub-home .hub-slide-copy h2{font-size:clamp(1.8rem,4.4vw,4rem)}
+.hub-home .hub-slide-copy .hub-lead{font-size:clamp(1rem,1.5vw,1.15rem);margin-block:12px}
+.hub-home .hub-section-nav>div{flex-wrap:nowrap;overflow-x:auto;gap:24px;scrollbar-width:thin}
+.hub-home .hub-section-nav a{white-space:nowrap;flex-shrink:0}
+.programme-deck{min-width:0}.deck-hint{font-size:.8rem;margin:0 0 12px!important}
+#homepage-programmes{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:thin;padding:4px 4px 12px;scroll-padding-inline:4px}
+#homepage-programmes:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.programme-deck .programme-grid{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;margin:0;align-items:stretch}
+.programme-deck .programme-card{scroll-snap-align:start;break-inside:avoid}
+.programme-deck .programme-card>img{height:clamp(110px,21svh,190px);aspect-ratio:auto;flex-shrink:0}
+.programme-deck .programme-copy{padding:16px;gap:12px}
+.programme-deck .programme-copy h3{font-size:1.1rem}.programme-deck .programme-copy p{margin:0;line-height:1.5}
+.deck-controls{display:flex;align-items:center;justify-content:center;gap:20px;margin-top:12px;font-size:.85rem;color:var(--muted)}
+.deck-controls[hidden]{display:none}.deck-controls button{min-width:44px;min-height:44px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px;cursor:pointer;font:inherit}.deck-controls button:disabled{opacity:.4;cursor:default}
+.hub-home #programmes .hub-section-heading{margin-bottom:16px}.hub-home #programmes h2{font-size:clamp(1.6rem,3vw,2.5rem)}
+.hub-home .hub-section-note{font-size:.75rem;margin-top:12px!important;line-height:1.5}
+.hub-home .flagship-grid article{break-inside:avoid}.hub-home .flagship-grid article>div{padding:28px}
+.hub-home .hub-steps{gap:16px}.hub-home .hub-steps article{break-inside:avoid}
+.hub-home .hub-newsletter{margin:0;padding:0;border:0;align-items:center}
+.hub-home .hub-faq details{padding-block:12px}.hub-home .hub-faq details p{margin-block:8px;font-size:.9rem}
+@media(max-width:1050px){.programme-deck .programme-grid{grid-auto-columns:calc((100% - 20px)/2)}}
+@media(max-width:850px){:root{--site-header-height:110px}}
+@media(max-width:700px){.programme-deck .programme-grid{grid-auto-columns:100%;gap:16px}.hub-home .hub-steps{grid-template-columns:1fr;gap:12px}.hub-home .hub-steps article{padding:12px 16px;display:grid;grid-template-columns:32px 1fr;column-gap:12px}.hub-home .hub-steps article>span{grid-row:1/3}.hub-home .hub-steps h3{font-size:1.1rem}.hub-home .hub-steps p{grid-column:2;margin:6px 0 0;font-size:.9rem}.hub-home .flagship-grid{gap:16px}.hub-home .flagship-grid article>div{padding:20px}.hub-home .flagship-grid h2{font-size:1.5rem}.hub-home .hub-contact-grid{gap:24px}.hub-home .hub-contact-grid p,.hub-home .hub-address{margin-block:10px;line-height:1.5}.hub-home .hub-news{gap:14px}.hub-home .hub-news article{padding:16px}.hub-home .hub-news article>p:not(.hub-eyebrow){display:none}.hub-home .hub-news h3{font-size:1rem}.hub-home .hub-news .hub-eyebrow{margin-bottom:8px}.hub-home .hub-news .hub-text-link{display:inline-block;margin-top:8px}.hub-home .hub-about,.hub-home .hub-faq{gap:20px}.hub-home .hub-slide-copy .hub-eyebrow{font-size:.65rem;margin-bottom:10px}.hub-home .hub-actions{margin-top:12px}.hub-home .hub-slide-copy{min-height:calc(100svh - var(--site-header-height) - 112px)}.hub-home .programme-deck .programme-card>img{height:clamp(100px,18svh,170px)}}
+@media(max-height:650px){html.screen-layout{scroll-snap-type:none}.hub-home .hub-slide-copy{min-height:380px}.hub-home .screen-section{min-height:0}}
+@media(prefers-reduced-motion:reduce){html.screen-layout{scroll-snap-type:none}}
 @media(max-width:700px){.programme-filters{display:block}.programme-filters .filter-buttons{display:none}.programme-filter-select{display:flex;flex-direction:column;gap:8px;color:var(--muted);font-size:.875rem}.programme-filter-select select{font:inherit;min-height:48px;width:100%;max-width:100%;background:var(--bg-soft);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px}.programme-filter-select select:focus-visible{outline:3px solid var(--gold);outline-offset:3px}}
+
+.hub-home #programmes{padding-block:16px}.hub-home #programmes .hub-section-heading{margin-bottom:12px}.hub-home .deck-controls{gap:12px}.hub-home .programme-deck .programme-card>img{height:clamp(100px,14svh,150px)}
+@media(max-width:700px){.hub-home .programme-deck .programme-card>img{height:110px}.hub-home .flagship-grid article>div{padding:16px}.hub-home .flagship-grid .hub-eyebrow{margin-bottom:8px}.hub-home .flagship-grid p{margin-block:10px}.hub-home .flagship-grid h2{font-size:1.3rem}.hub-home .flagship-grid{padding-block:20px}}
+
+.hub-home .programme-deck .programme-card>img{object-fit:contain;background:var(--bg)}
+
+.hub-home .screen-section{scroll-margin-top:0}
+
+.hub-home .hub-news{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px}.hub-home .hub-news article{scroll-snap-align:start}
+@media(max-width:760px){.hub-home .hub-news{grid-auto-columns:100%}}

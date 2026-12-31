@@ -91,7 +91,8 @@ class RefinementTests(TestCase):
         html = self.client.get(reverse('home')).content.decode()
         hero = html.split('<section class="hub-hero"', 1)[1].split('</section>', 1)[0]
         self.assertEqual(len(re.findall(r'<img src=', hero)), 1)
-        self.assertEqual(hero.count('<img data-src='), 6)
+        from .programmes import GALLERY
+        self.assertEqual(hero.count('<img data-src='), len(GALLERY) - 1)
         self.assertIn('fetchpriority="high"', hero)
 
     def test_responsive_variants_and_verified_screenshots_exist(self):
@@ -113,3 +114,14 @@ class RefinementTests(TestCase):
         for item in SOLUTIONS:
             self.assertContains(response, f'/solutions/{item["slug"]}/')
         self.assertRedirects(self.client.get(reverse('classmonitor')), '/solutions/ed-classmonitor/', status_code=301)
+
+    def test_homepage_programme_and_hero_visuals_are_distinct(self):
+        from .programmes import GALLERY
+        from hashlib import sha256
+        assets = [finders.find('core/images/programmes/' + scene['image'] + '-480.webp') for scene in GALLERY]
+        for item in SOLUTIONS:
+            folder = 'screenshots' if item.get('screenshot') else 'programmes'
+            name = item['slug'] if item.get('screenshot') else item['image']
+            assets.append(finders.find('core/images/' + folder + '/' + name + '-480.webp'))
+        hashes = [sha256(open(path, 'rb').read()).hexdigest() for path in assets]
+        self.assertEqual(len(hashes), len(set(hashes)))

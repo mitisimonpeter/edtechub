@@ -72,3 +72,45 @@
   }, {passive:true});
   load(0).then(schedule);
 })();
+
+(() => {
+  if (!document.querySelector('.hub-home')) return;
+  document.documentElement.classList.add('screen-layout');
+  const header = document.querySelector('.company-header');
+  const measureHeader = () => document.documentElement.style.setProperty('--site-header-height', `${Math.ceil(header.getBoundingClientRect().height)}px`);
+  if (header) { measureHeader(); new ResizeObserver(measureHeader).observe(header); }
+  const deck = document.querySelector('#homepage-programmes');
+  if (!deck) return;
+  const cards = Array.from(deck.querySelectorAll('.programme-card'));
+  const controls = document.querySelector('.deck-controls');
+  const previous = controls.querySelector('[data-deck-previous]');
+  const next = controls.querySelector('[data-deck-next]');
+  const status = controls.querySelector('[data-deck-status]');
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const update = () => {
+    const bounds = deck.getBoundingClientRect();
+    const visible = cards.map((card,index) => ({index,rect:card.getBoundingClientRect()})).filter(({rect}) => rect.left >= bounds.left - 8 && rect.right <= bounds.right + 8);
+    if (visible.length) status.textContent = `${visible[0].index + 1}${visible.length > 1 ? `–${visible.at(-1).index + 1}` : ''} of ${cards.length}`;
+    previous.disabled = deck.scrollLeft < 5;
+    next.disabled = deck.scrollLeft + deck.clientWidth >= deck.scrollWidth - 5;
+  };
+  const move = direction => deck.scrollBy({left:direction * (cards[0].getBoundingClientRect().width + parseFloat(getComputedStyle(cards[0].parentElement).gap)),behavior:reduced.matches?'instant':'smooth'});
+  previous.addEventListener('click',()=>move(-1)); next.addEventListener('click',()=>move(1));
+  deck.addEventListener('scroll',update,{passive:true});
+  deck.addEventListener('keydown',event=>{
+    if (event.target !== deck || !['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    if(event.key === 'Home' || event.key === 'End') deck.scrollTo({left:event.key === 'Home'?0:deck.scrollWidth,behavior:'instant'});
+    else move(event.key === 'ArrowRight'?1:-1);
+  });
+  new ResizeObserver(update).observe(deck);
+  const revealHash = () => {
+    const card = cards.find(item => '#' + item.id === location.hash);
+    if (card) { deck.scrollLeft = card.offsetLeft - cards[0].offsetLeft; card.closest('section').scrollIntoView({block:'start'}); }
+  };
+  window.addEventListener('hashchange',revealHash);
+  controls.hidden = false; update(); revealHash();
+  document.querySelectorAll('.hub-faq details').forEach(item => item.addEventListener('toggle',()=>{
+    if(item.open) document.querySelectorAll('.hub-faq details').forEach(other => {if(other!==item) other.open=false;});
+  }));
+})();

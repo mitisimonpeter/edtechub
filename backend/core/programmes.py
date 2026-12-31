@@ -4,14 +4,12 @@ from .solution_catalogue import SOLUTIONS as PROGRAMMES
 GALLERY = [
     {'image': 'digital-learning', 'caption': 'Digital confidence starts with hands-on learning.', 'alt': 'Illustrative scene of a Ugandan facilitator helping young adults learn with laptops'},
     {'image': 'tech-for-her', 'caption': 'A place for girls in technology.', 'alt': 'Illustrative scene of girls exploring electronics with a female mentor'},
-    {'image': 'youth-innovation', 'caption': 'Turning ideas into practical digital skills.', 'alt': 'Illustrative scene of young Ugandan collaborators designing a technology project'},
-    {'image': 'teacher-training', 'caption': 'Confident teachers. More engaging lessons.', 'alt': 'Illustrative scene of Ugandan teachers taking part in a technology workshop'},
     {'image': 'early-learning', 'caption': 'Curiosity, creativity, and the joy of learning.', 'alt': 'Illustrative scene of Ugandan children and a teacher using a shared learning tablet'},
     {'image': 'school-connectivity', 'caption': 'Connecting classrooms to new possibilities.', 'alt': 'Illustrative scene of a technician and teacher setting up a school computer lab'},
     {'image': 'sindra-assessment', 'caption': 'The right next step starts with understanding your school.', 'alt': 'Illustrative scene of a school team discussing institutional needs and digital readiness'},
 ]
 
-# The same original photographs support both the hero and the storytelling gallery.
+# Hero photographs are distinct from programme-card photographs.
 HERO_CONTENT = {
     'digital-learning': ('EDTECH Hub Uganda / Inclusive digital education',
         'Empowering youth through inclusive digital education.',

@@ -1,9 +1,9 @@
 {% extends 'core/base.html' %}
 {% load static image_tags %}
 {% block title %}Edtech Hub Uganda | Education, Skills & Technology{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'core/landing.css' %}?v=20261231-r1">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'core/landing.css' %}?v=20270101-r2">{% endblock %}
 {% block content %}
-<main id="main-content" class="hub-page">
+<main id="main-content" class="hub-page hub-home">
   <section class="hub-hero" aria-label="Featured programmes and solutions">
     <h1 class="hub-sr-only">{{ company.name }}: education, skills, and technology</h1>
     <div class="hub-carousel" role="region" aria-roledescription="carousel" aria-label="Explore EDTECH Hub programmes" tabindex="0">
@@ -31,39 +31,43 @@
   </section>
 
   <nav class="hub-section-nav" aria-label="On this page"><div class="hub-wrap"><a href="#who-we-are">Who we are</a><a href="#programmes">Solutions & programmes</a><a href="#how-we-work">How we work</a><a href="#questions">FAQs</a><a href="#contact">Contact</a></div></nav>
-  <section id="who-we-are" class="hub-section hub-wrap hub-about">
+  <section id="who-we-are" class="screen-section hub-section hub-wrap hub-about">
     <div><p class="hub-eyebrow">{{ company.name }}</p><h2>Practical technology.<br><em>Local opportunity.</em></h2></div>
     <div><p class="hub-lead">We develop education technology, digital skills, and systems for schools, businesses, and communities.</p><p>Based in Namaliga West, Bombo, we combine software development, training, and infrastructure support to address practical needs in Uganda.</p><a class="hub-text-link" href="{% url 'about' %}">About our company &rarr;</a></div>
   </section>
-  <section id="programmes" class="hub-section hub-wrap">
+  <section id="programmes" class="screen-section hub-section hub-wrap">
     <span id="platforms" class="hub-anchor"></span>
-    <div class="hub-section-heading"><div><p class="hub-eyebrow">Solutions & programmes</p><h2>Find the right <em>starting point.</em></h2></div><a class="hub-text-link" href="{% url 'solutions' %}">Browse by category &rarr;</a></div>
-    {% include 'core/programme_cards.html' with compact=True %}
-    <p class="hub-section-note">Programme photographs are generated illustrations. Product screenshots show public interfaces where verified.</p>
+    <div class="hub-section-heading"><div><h2>Our <em>programmes.</em></h2></div></div>
+    <div class="programme-deck" aria-label="Browse all programmes">
+    <p class="deck-hint">Swipe to explore all {{ programmes|length }} programmes.</p>
+    <div id="homepage-programmes" tabindex="0" role="region" aria-label="Programme cards">{% include 'core/programme_cards.html' with compact=True %}</div>
+    <div class="deck-controls" hidden><button type="button" data-deck-previous aria-label="Previous programmes" aria-controls="homepage-programmes">&larr;</button><span data-deck-status aria-live="polite"></span><button type="button" data-deck-next aria-label="Next programmes" aria-controls="homepage-programmes">&rarr;</button><a class="hub-text-link" href="{% url 'solutions' %}">All solutions &rarr;</a></div>
+    </div>
+    <p class="hub-section-note">Illustrative photos. Genuine platform screenshots.</p>
   </section>
-  <section class="hub-wrap hub-section flagship-grid" aria-label="Featured programmes">
+  <section class="screen-section hub-wrap hub-section flagship-grid" aria-label="Featured programmes">
     <article>
-      {% responsive_image 'sindra-assessment' 'Illustrative school assessment discussion' sizes="(max-width: 760px) 100vw, 600px" %}
       <div><p class="hub-eyebrow">SINDRA</p><h2>Assess your school's <em>digital readiness.</em></h2><p>Understand institutional needs and identify appropriate next steps before introducing technology.</p><a class="button secondary" href="{% url 'solution_detail' 'sindra' %}">Explore SINDRA &rarr;</a></div>
     </article>
     <article>
-      {% responsive_image 'tech-for-her' 'Illustrative technology mentoring session with girls' sizes="(max-width: 760px) 100vw, 600px" %}
       <div><p class="hub-eyebrow">Tech for Her</p><h2>Technology for <em>the Girl Child.</em></h2><p>Digital literacy, STEM learning, mentorship, and innovation for girls and young women.</p><a class="button secondary" href="{% url 'solution_detail' 'tech-for-her' %}">Explore Tech for Her &rarr;</a></div>
     </article>
   </section>
-  <section id="how-we-work" class="hub-section hub-wrap">
+  <section id="how-we-work" class="screen-section hub-section hub-wrap">
     <p class="hub-eyebrow">Working together</p><h2>Start with <em>your needs.</em></h2>
     <div class="hub-steps"><article><span>01</span><h3>Understand</h3><p>Tell us about your organisation, goals, and existing resources.</p></article><article><span>02</span><h3>Plan</h3><p>Agree the appropriate solution, scope, requirements, and support.</p></article><article><span>03</span><h3>Implement</h3><p>Put the plan into practice and review the next steps together.</p></article></div>
   </section>
-  <section id="questions" class="hub-section hub-wrap hub-faq">
+  <section id="questions" class="screen-section hub-section hub-wrap hub-faq">
     <div><p class="hub-eyebrow">Before you enquire</p><h2>A few <em>useful answers.</em></h2></div>
     <div><details><summary>Who do you work with?</summary><p>Schools, learners, teachers, young people, cooperatives, businesses, and community organisations. Each solution page explains who it serves.</p></details><details><summary>What is SINDRA?</summary><p>School Institutional Needs and Digital Readiness Assessment identifies a school's needs and readiness for digital transformation.</p></details><details><summary>What if devices, power, or internet are limited?</summary><p>Tell us about your setting. We can discuss shared devices, offline resources, connectivity, and solar-powered classroom planning.</p></details><details><summary>How do I find dates, fees, or partnership opportunities?</summary><p>Contact our team for current participation requirements, schedules, scope, and costs. We welcome school, business, mentoring, and community partnership enquiries.</p></details></div>
   </section>
-  {% if latest_posts %}<section class="hub-section hub-wrap"><div class="hub-section-heading"><h2>From <em>the Hub.</em></h2><a class="hub-text-link" href="{% url 'blog' %}">Read our journal &rarr;</a></div><div class="hub-news">{% for post in latest_posts %}<article><p class="hub-eyebrow">{{ post.category }}</p><h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3><p>{{ post.excerpt|truncatewords:28 }}</p><a class="hub-text-link" href="{{ post.get_absolute_url }}">Read article &rarr;</a></article>{% endfor %}</div></section>{% endif %}
-  <section id="contact" class="hub-contact"><div class="hub-wrap">
+  {% if latest_posts %}<section class="screen-section hub-section hub-wrap"><div class="hub-section-heading"><h2>From <em>the Hub.</em></h2><a class="hub-text-link" href="{% url 'blog' %}">Read our journal &rarr;</a></div><div class="hub-news" tabindex="0" role="region" aria-label="Latest stories; scroll sideways for more">{% for post in latest_posts %}<article><p class="hub-eyebrow">{{ post.category }}</p><h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3><p>{{ post.excerpt|truncatewords:28 }}</p><a class="hub-text-link" href="{{ post.get_absolute_url }}">Read article &rarr;</a></article>{% endfor %}</div></section>{% endif %}
+  <section id="contact" class="screen-section hub-contact"><div class="hub-wrap">
     <div class="hub-contact-grid"><div><p class="hub-eyebrow">Enquiries & partnerships</p><h2>Tell us what <em>you need.</em></h2><p>Discuss a solution, programme, or partnership with our team.</p><a class="button primary" href="{% url 'contact' %}">Contact us &rarr;</a></div><div><h3>{{ company.name }}</h3>{% include 'core/address.html' %}<p><a href="mailto:{{ company.email }}">{{ company.email }}</a></p><p><a href="tel:{{ company.phone_href }}">{{ company.phone }}</a><br><a href="tel:{{ company.alternative_phone_href }}">{{ company.alternative_phone }}</a><br><a href="{{ company.whatsapp_url }}">WhatsApp our team</a></p></div></div>
-    <div id="newsletter" class="hub-newsletter"><div><h3>Programme news & opportunities.</h3><p>Subscribe for updates from the Hub.</p></div><form action="{% url 'subscribe' %}" method="post">{% csrf_token %}{% for message in messages %}<p class="newsletter-message" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>{% endfor %}<label class="hub-sr-only" for="newsletter-email">Email address</label><input id="newsletter-email" name="email" type="email" autocomplete="email" required placeholder="Your email address"><button class="button primary" type="submit">Subscribe &rarr;</button><small>Read our <a href="{% url 'privacy_policy' %}">privacy policy</a>.</small></form></div>
   </div></section>
+  <section class="screen-section hub-wrap hub-section newsletter-section">    <div id="newsletter" class="hub-newsletter"><div><h3>Programme news & opportunities.</h3><p>Subscribe for updates from the Hub.</p></div><form action="{% url 'subscribe' %}" method="post">{% csrf_token %}{% for message in messages %}<p class="newsletter-message" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>{% endfor %}<label class="hub-sr-only" for="newsletter-email">Email address</label><input id="newsletter-email" name="email" type="email" autocomplete="email" required placeholder="Your email address"><button class="button primary" type="submit">Subscribe &rarr;</button><small>Read our <a href="{% url 'privacy_policy' %}">privacy policy</a>.</small></form></div>
+</section>
+
 </main>
 {% endblock %}
-{% block extra_scripts %}<script src="{% static 'core/landing.js' %}?v=20261231-r1" defer></script>{% endblock %}
+{% block extra_scripts %}<script src="{% static 'core/landing.js' %}?v=20270101-r2" defer></script>{% endblock %}
