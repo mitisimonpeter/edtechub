@@ -7,6 +7,31 @@ html::-webkit-scrollbar,body::-webkit-scrollbar,.hub-home *::-webkit-scrollbar{d
 main,section,article,aside,nav,form,figure{min-width:0}
 h1,h2,h3,p,a,dt,dd,strong{overflow-wrap:break-word}
 .company-brand{min-width:0}
+.company-brand img{filter:grayscale(1) contrast(5);mix-blend-mode:screen;border-radius:50%}
+.company-header-inner{position:relative;min-height:76px;box-sizing:border-box}
+.menu-toggle{display:none;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.menu-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(min-width:701px) and (max-width:850px){.company-header-inner{flex-direction:row;align-items:center;gap:12px}.company-nav{width:auto;flex-wrap:nowrap}.company-brand{font-size:15px;gap:8px}.company-nav a{padding-inline:8px}}
+@media(max-width:700px){.company-header-inner{flex-direction:row;align-items:center;justify-content:space-between;padding:12px 16px;gap:10px;flex-wrap:wrap}.company-brand{font-size:15px;gap:8px}.company-brand img{width:40px;height:40px}.navigation-ready .menu-toggle{display:inline-flex;font-size:13px}.navigation-ready .company-nav{display:none;position:absolute;top:100%;left:12px;right:12px;width:auto;padding:8px;border:1px solid var(--line);border-radius:12px;background:var(--bg);box-shadow:0 16px 32px #0006}.navigation-ready .menu-toggle[aria-expanded=true]+.company-nav{display:grid;grid-template-columns:1fr}.navigation-ready .company-nav a{min-height:48px;padding:12px 16px;font-size:15px}.company-nav{flex-basis:100%}}
+.hub-home .programme-deck .programme-card>img:not(.solution-screenshot){height:clamp(155px,21svh,220px);object-fit:cover;object-position:center 35%}
+.hub-home .programme-deck .programme-card>img.solution-screenshot{height:clamp(155px,21svh,220px);object-fit:contain;background:var(--bg)}
+.programme-card>img:not(.solution-screenshot){object-position:center 35%}
+.contact-page{max-width:1160px;margin:auto;padding:clamp(28px,5vw,64px) 24px}
+.contact-page .contact-intro{max-width:760px;margin-bottom:36px}
+.contact-page .contact-intro h1{font-size:clamp(2.2rem,5vw,4rem);line-height:1.1;letter-spacing:-.04em;margin-block:12px 20px}
+.contact-page .contact-intro>p{font-size:1.1rem;line-height:1.7;color:var(--muted)}
+.contact-page .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;align-items:start;gap:32px}
+.contact-page .contact-details,.contact-page .contact-panel{border:1px solid var(--line);border-radius:18px;padding:clamp(22px,3vw,36px);background:var(--bg-soft)}
+.contact-page .contact-label{color:var(--teal);font-weight:750;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;margin:0 0 12px}
+.contact-page h2{font-size:1.6rem;line-height:1.25;margin:0 0 20px}
+.contact-page .hub-address{padding-bottom:24px;border-bottom:1px solid var(--line);font-style:normal;line-height:1.8;color:var(--muted)}
+.contact-page dl{margin-block:24px}.contact-page dt{font-size:.8rem;text-transform:uppercase;letter-spacing:.05em;color:var(--teal);margin-top:24px}.contact-page dd{margin:8px 0 0}.contact-page dd a{display:inline-flex;align-items:center;min-height:32px;color:var(--text)}
+.contact-page .contact-panel-intro{color:var(--muted);line-height:1.6;margin-bottom:24px}
+.contact-page .contact-form{display:grid;gap:20px}.contact-page .contact-form label{display:block;margin-bottom:8px;font-weight:650;font-size:.9rem}
+.contact-page .contact-form input,.contact-page .contact-form textarea{box-sizing:border-box;width:100%;max-width:100%;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font:inherit;font-size:16px;padding:14px;min-height:48px}.contact-page .contact-form textarea{min-height:160px;resize:vertical}
+.contact-page .contact-form input:focus,.contact-page .contact-form textarea:focus{outline:2px solid var(--teal);outline-offset:2px}
+.contact-page .contact-form>p{font-size:.8rem;line-height:1.6;color:var(--muted);margin:0}.contact-page .contact-form>p a{text-decoration:underline}.contact-page .errorlist{color:var(--gold);padding-left:20px}.contact-page .contact-success{padding:16px;border:1px solid var(--teal);border-radius:10px;color:var(--text)}
+@media(max-width:760px){.contact-page{padding:32px 18px}.contact-page .contact-grid{grid-template-columns:1fr;gap:24px}.contact-page .contact-intro{margin-bottom:24px}.contact-page .contact-details,.contact-page .contact-panel{padding:24px}}
 .company-brand img{flex-shrink:0}
 .company-nav a{min-height:44px;display:flex;align-items:center}
 .edtech-footer-information{grid-template-columns:repeat(3,minmax(0,1fr))}

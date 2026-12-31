@@ -2,7 +2,7 @@
 from .solution_catalogue import SOLUTIONS as PROGRAMMES
 
 GALLERY = [
-    {'image': 'digital-learning', 'caption': 'Digital confidence starts with hands-on learning.', 'alt': 'Illustrative scene of a Ugandan facilitator helping young adults learn with laptops'},
+    {'image': 'digital-learning', 'caption': 'Digital confidence starts with hands-on learning.', 'alt': 'Illustrative scene of a Ugandan facilitator supporting young adults learn with laptops'},
     {'image': 'tech-for-her', 'caption': 'A place for girls in technology.', 'alt': 'Illustrative scene of girls exploring electronics with a female mentor'},
     {'image': 'early-learning', 'caption': 'Curiosity, creativity, and the joy of learning.', 'alt': 'Illustrative scene of Ugandan children and a teacher using a shared learning tablet'},
     {'image': 'school-connectivity', 'caption': 'Connecting classrooms to new possibilities.', 'alt': 'Illustrative scene of a technician and teacher setting up a school computer lab'},
@@ -13,7 +13,7 @@ GALLERY = [
 HERO_CONTENT = {
     'digital-learning': ('EDTECH Hub Uganda / Inclusive digital education',
         'Empowering youth through inclusive digital education.',
-        'We are a Ugandan social innovation enterprise helping learners, teachers, schools, and communities build digital skills and new opportunities.',
+        'We are a Ugandan social innovation enterprise supporting learners, teachers, schools, and communities build digital skills and new opportunities.',
         '#programmes', 'Explore our programmes'),
     'tech-for-her': ('Tech for Her / Technology for the Girl Child',
         'A digital future with girls at its heart.',
@@ -25,7 +25,7 @@ HERO_CONTENT = {
         '#youth-skilling', 'Explore youth skilling'),
     'teacher-training': ('Teacher development & school support',
         'Confident teachers. Stronger digital classrooms.',
-        'Support educators with practical training, classroom tools, and technical help that fits everyday teaching.',
+        'Support educators with practical training, classroom tools, and technical support that fits everyday teaching.',
         '#teacher-support', 'Explore teacher support'),
     'early-learning': ('Teacher Ade / Localised digital learning',
         'Small discoveries. A lifetime of learning.',
@@ -37,7 +37,7 @@ HERO_CONTENT = {
         '#connectivity', 'Explore school technology'),
     'sindra-assessment': ('SINDRA / School digital readiness',
         'Understand your school. Plan the next step.',
-        'School Institutional Needs and Digital Readiness Assessment helps start a focused conversation about your institution and its technology journey.',
+        'School Institutional Needs and Digital Readiness Assessment starts a focused conversation about your institution and its technology journey.',
         '#sindra', 'Discover SINDRA'),
 }
 

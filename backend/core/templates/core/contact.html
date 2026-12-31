@@ -3,15 +3,15 @@
 {% block title %}Contact | Edtech Hub Uganda{% endblock %}
 {% block extra_head %}<link rel="stylesheet" href="{% static 'core/blog.css' %}">{% endblock %}
 {% block content %}
-<main id="main-content" class="journal-main">
+<main id="main-content" class="journal-main contact-page">
   <section class="contact-intro">
     <span class="journal-kicker">Let's work together</span>
     <h1>Start a conversation.</h1>
-    <p>Tell us about your school, a pilot program, or a partnership you have in mind.</p>
+    <p>Discuss the right technology, programme, or partnership for your school or organisation.</p>
   </section>
   <div class="contact-grid">
     <aside class="contact-details">
-      <h2>{{ company.name }}</h2>
+      <p class="contact-label">Visit our hub</p><h2>{{ company.brand }}</h2>
       {% include 'core/address.html' %}
       <dl>
         <dt>Email</dt><dd><a href="mailto:{{ company.email }}">{{ company.email }}</a></dd>
@@ -20,7 +20,7 @@
       <a class="journal-read" href="{% url 'home' %}#newsletter">Subscribe to company updates &rarr;</a>
     </aside>
     <section class="contact-panel" aria-labelledby="message-heading">
-      <h2 id="message-heading">Send us a message</h2>
+      <p class="contact-label">Your next step</p><h2 id="message-heading">Send us a message</h2><p class="contact-panel-intro">Share your goals and the support you are looking for.</p>
       {% for message in messages %}<p class="contact-success" role="status">{{ message }}</p>{% endfor %}
       <form method="post" action="{% url 'contact' %}" class="contact-form">
         {% csrf_token %}

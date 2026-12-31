@@ -3,10 +3,11 @@
 <header class="company-header">
   <div class="company-header-inner">
     <a class="company-brand" href="{% url 'home' %}" aria-label="{{ company.brand }} home">
-      <img src="{% static 'core/images/edtech-hub-logo-mark-96.webp' %}" srcset="{% static 'core/images/edtech-hub-logo-mark-96.webp' %} 96w, {% static 'core/images/edtech-hub-logo-mark-192.webp' %} 192w" sizes="46px" alt="" width="46" height="46">
+      <img src="{% static 'core/images/edtech-hub-logo-mark-192.webp' %}" srcset="{% static 'core/images/edtech-hub-logo-mark-192.webp' %} 96w, {% static 'core/images/edtech-hub-logo-mark-192.webp' %} 192w" sizes="46px" alt="" width="46" height="46">
       <span>{{ company.brand }}</span>
     </a>
-    <nav class="company-nav" aria-label="Primary navigation">
+    <button class="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false" hidden><span aria-hidden="true">&#9776;</span><span>Menu</span></button>
+    <nav id="primary-menu" class="company-nav" aria-label="Primary navigation">
       {% with current=request.resolver_match.url_name %}
       <a href="{% url 'home' %}"{% if current == 'home' %} aria-current="page"{% endif %}>Home</a>
       <a href="{% url 'about' %}"{% if current == 'about' %} aria-current="page"{% endif %}>About</a>
