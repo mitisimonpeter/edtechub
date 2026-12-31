@@ -8,6 +8,8 @@ main,section,article,aside,nav,form,figure{min-width:0}
 h1,h2,h3,p,a,dt,dd,strong{overflow-wrap:break-word}
 .company-brand{min-width:0}
 .company-brand img{filter:grayscale(1) contrast(5);mix-blend-mode:screen;border-radius:50%}
+.company-brand img{width:72px;height:72px}
+@media(max-width:700px){.company-header .company-brand img{width:60px;height:60px}.company-header .company-brand{font-size:13px;gap:6px}.company-header .menu-toggle{padding-inline:8px;gap:6px}.company-header .company-header-inner{padding-inline:12px;gap:8px}}
 .company-header-inner{position:relative;min-height:76px;box-sizing:border-box}
 .menu-toggle{display:none;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
 .menu-toggle:focus-visible{outline:2px solid var(--gold);outline-offset:3px}

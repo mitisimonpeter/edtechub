@@ -3,7 +3,7 @@
 <header class="company-header">
   <div class="company-header-inner">
     <a class="company-brand" href="{% url 'home' %}" aria-label="{{ company.brand }} home">
-      <img src="{% static 'core/images/edtech-hub-logo-mark-192.webp' %}" srcset="{% static 'core/images/edtech-hub-logo-mark-192.webp' %} 96w, {% static 'core/images/edtech-hub-logo-mark-192.webp' %} 192w" sizes="46px" alt="" width="46" height="46">
+      <img src="{% static 'core/images/edtech-hub-logo-mark-192.webp' %}" srcset="{% static 'core/images/edtech-hub-logo-mark-192.webp' %} 96w, {% static 'core/images/edtech-hub-logo-mark-192.webp' %} 192w" sizes="(max-width:700px) 60px, 72px" alt="" width="72" height="72">
       <span>{{ company.brand }}</span>
     </a>
     <button class="menu-toggle" type="button" aria-controls="primary-menu" aria-expanded="false" hidden><span aria-hidden="true">&#9776;</span><span>Menu</span></button>

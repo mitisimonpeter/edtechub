@@ -1,7 +1,7 @@
 {% extends 'core/base.html' %}
 {% load static image_tags %}
 {% block title %}Edtech Hub Uganda | Education, Skills & Technology{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'core/landing.css' %}?v=20270101-r4">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'core/landing.css' %}?v=20270101-r5">{% endblock %}
 {% block content %}
 <main id="main-content" class="hub-page hub-home">
   <section class="hub-hero" aria-label="Featured programmes and solutions">
@@ -43,7 +43,6 @@
     <div id="homepage-programmes" tabindex="0" role="region" aria-label="Programme cards">{% include 'core/programme_cards.html' with compact=True %}</div>
     <div class="deck-controls" hidden><button type="button" data-deck-previous aria-label="Previous programmes" aria-controls="homepage-programmes">&larr;</button><span data-deck-status aria-live="polite"></span><button type="button" data-deck-next aria-label="Next programmes" aria-controls="homepage-programmes">&rarr;</button><button type="button" data-deck-pause aria-label="Pause programme carousel">Pause</button></div>
     </div>
-    <p class="hub-section-note">Illustrative photos. Genuine platform screenshots.</p>
   </section>
   <section class="screen-section hub-wrap hub-section flagship-grid" aria-label="Featured programmes">
     <article>
@@ -63,11 +62,11 @@
   </section>
   {% if latest_posts %}<section class="screen-section hub-section hub-wrap"><div class="hub-section-heading"><h2>From <em>the Hub.</em></h2><a class="hub-text-link" href="{% url 'blog' %}">Read our journal &rarr;</a></div><div class="hub-news" tabindex="0" role="region" aria-label="Latest stories; scroll sideways for more">{% for post in latest_posts %}<article><p class="hub-eyebrow">{{ post.category }}</p><h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3><p>{{ post.excerpt|truncatewords:28 }}</p><a class="hub-text-link" href="{{ post.get_absolute_url }}">Read article &rarr;</a></article>{% endfor %}</div><div class="deck-controls"><button type="button" data-news-step="-1" aria-label="Previous stories">&larr;</button><button type="button" data-news-step="1" aria-label="Next stories">&rarr;</button></div></section>{% endif %}
   <section id="contact" class="screen-section hub-contact"><div class="hub-wrap">
-    <div class="hub-contact-grid"><div><p class="hub-eyebrow">Enquiries & partnerships</p><h2>Tell us what <em>you need.</em></h2><p>Discuss a solution, programme, or partnership with our team.</p><a class="button primary" href="{% url 'contact' %}">Contact us &rarr;</a></div><div><h3>{{ company.name }}</h3>{% include 'core/address.html' %}<p><a href="mailto:{{ company.email }}">{{ company.email }}</a></p><p><a href="tel:{{ company.phone_href }}">{{ company.phone }}</a><br><a href="tel:{{ company.alternative_phone_href }}">{{ company.alternative_phone }}</a><br><a href="{{ company.whatsapp_url }}">WhatsApp our team</a></p></div></div>
+    <div class="hub-contact-grid"><div><p class="hub-eyebrow">Enquiries & partnerships</p><h2>Share with us <em>your Thought</em></h2><p>Discuss a solution, programme, or partnership with our team.</p><a class="button primary" href="{% url 'contact' %}">Contact us &rarr;</a></div><div><h3>{{ company.name }}</h3>{% include 'core/address.html' %}<p><a href="mailto:{{ company.email }}">{{ company.email }}</a></p><p><a href="tel:{{ company.phone_href }}">{{ company.phone }}</a><br><a href="tel:{{ company.alternative_phone_href }}">{{ company.alternative_phone }}</a><br><a href="{{ company.whatsapp_url }}">WhatsApp our team</a></p></div></div>
   </div></section>
   <section class="screen-section hub-wrap hub-section newsletter-section">    <div id="newsletter" class="hub-newsletter"><div><h3>Programme news & opportunities.</h3><p>Subscribe for updates from the Hub.</p></div><form action="{% url 'subscribe' %}" method="post">{% csrf_token %}{% for message in messages %}<p class="newsletter-message" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}">{{ message }}</p>{% endfor %}<label class="hub-sr-only" for="newsletter-email">Email address</label><input id="newsletter-email" name="email" type="email" autocomplete="email" required placeholder="Your email address"><button class="button primary" type="submit">Subscribe &rarr;</button><small>Read our <a href="{% url 'privacy_policy' %}">privacy policy</a>.</small></form></div>
 </section>
 
 </main>
 {% endblock %}
-{% block extra_scripts %}<script src="{% static 'core/landing.js' %}?v=20270101-r4" defer></script>{% endblock %}
+{% block extra_scripts %}<script src="{% static 'core/landing.js' %}?v=20270101-r5" defer></script>{% endblock %}
