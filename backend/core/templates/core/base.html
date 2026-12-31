@@ -12,12 +12,13 @@
   <link rel="stylesheet" href="{% static 'core/site-footer.css' %}">
   {% block extra_head %}{% endblock %}
   <link rel="stylesheet" href="{% static 'core/site-navigation.css' %}">
-  <link rel="stylesheet" href="{% static 'core/refinements.css' %}?v=20270101-r2">
+  <link rel="stylesheet" href="{% static 'core/refinements.css' %}?v=20270101-r3">
 </head>
 <body class="{% block body_class %}{% endblock %}">
   {% include 'core/site_header.html' %}
   {% block content %}{% endblock %}
   {% include 'core/site_footer.html' %}
+  <script src="{% static 'core/site-date.js' %}?v=20270101-r3" defer></script>
   {% block extra_scripts %}{% endblock %}
 </body>
 </html>

@@ -1,7 +1,7 @@
 {% extends 'core/base.html' %}
 {% load static image_tags %}
 {% block title %}Edtech Hub Uganda | Education, Skills & Technology{% endblock %}
-{% block extra_head %}<link rel="stylesheet" href="{% static 'core/landing.css' %}?v=20270101-r2">{% endblock %}
+{% block extra_head %}<link rel="stylesheet" href="{% static 'core/landing.css' %}?v=20270101-r3">{% endblock %}
 {% block content %}
 <main id="main-content" class="hub-page hub-home">
   <section class="hub-hero" aria-label="Featured programmes and solutions">
@@ -41,7 +41,7 @@
     <div class="programme-deck" aria-label="Browse all programmes">
     <p class="deck-hint">Swipe to explore all {{ programmes|length }} programmes.</p>
     <div id="homepage-programmes" tabindex="0" role="region" aria-label="Programme cards">{% include 'core/programme_cards.html' with compact=True %}</div>
-    <div class="deck-controls" hidden><button type="button" data-deck-previous aria-label="Previous programmes" aria-controls="homepage-programmes">&larr;</button><span data-deck-status aria-live="polite"></span><button type="button" data-deck-next aria-label="Next programmes" aria-controls="homepage-programmes">&rarr;</button><a class="hub-text-link" href="{% url 'solutions' %}">All solutions &rarr;</a></div>
+    <div class="deck-controls" hidden><button type="button" data-deck-previous aria-label="Previous programmes" aria-controls="homepage-programmes">&larr;</button><span data-deck-status aria-live="polite"></span><button type="button" data-deck-next aria-label="Next programmes" aria-controls="homepage-programmes">&rarr;</button><button type="button" data-deck-pause aria-label="Pause programme carousel">Pause</button></div>
     </div>
     <p class="hub-section-note">Illustrative photos. Genuine platform screenshots.</p>
   </section>
@@ -61,7 +61,7 @@
     <div><p class="hub-eyebrow">Before you enquire</p><h2>A few <em>useful answers.</em></h2></div>
     <div><details><summary>Who do you work with?</summary><p>Schools, learners, teachers, young people, cooperatives, businesses, and community organisations. Each solution page explains who it serves.</p></details><details><summary>What is SINDRA?</summary><p>School Institutional Needs and Digital Readiness Assessment identifies a school's needs and readiness for digital transformation.</p></details><details><summary>What if devices, power, or internet are limited?</summary><p>Tell us about your setting. We can discuss shared devices, offline resources, connectivity, and solar-powered classroom planning.</p></details><details><summary>How do I find dates, fees, or partnership opportunities?</summary><p>Contact our team for current participation requirements, schedules, scope, and costs. We welcome school, business, mentoring, and community partnership enquiries.</p></details></div>
   </section>
-  {% if latest_posts %}<section class="screen-section hub-section hub-wrap"><div class="hub-section-heading"><h2>From <em>the Hub.</em></h2><a class="hub-text-link" href="{% url 'blog' %}">Read our journal &rarr;</a></div><div class="hub-news" tabindex="0" role="region" aria-label="Latest stories; scroll sideways for more">{% for post in latest_posts %}<article><p class="hub-eyebrow">{{ post.category }}</p><h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3><p>{{ post.excerpt|truncatewords:28 }}</p><a class="hub-text-link" href="{{ post.get_absolute_url }}">Read article &rarr;</a></article>{% endfor %}</div></section>{% endif %}
+  {% if latest_posts %}<section class="screen-section hub-section hub-wrap"><div class="hub-section-heading"><h2>From <em>the Hub.</em></h2><a class="hub-text-link" href="{% url 'blog' %}">Read our journal &rarr;</a></div><div class="hub-news" tabindex="0" role="region" aria-label="Latest stories; scroll sideways for more">{% for post in latest_posts %}<article><p class="hub-eyebrow">{{ post.category }}</p><h3><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h3><p>{{ post.excerpt|truncatewords:28 }}</p><a class="hub-text-link" href="{{ post.get_absolute_url }}">Read article &rarr;</a></article>{% endfor %}</div><div class="deck-controls"><button type="button" data-news-step="-1" aria-label="Previous stories">&larr;</button><button type="button" data-news-step="1" aria-label="Next stories">&rarr;</button></div></section>{% endif %}
   <section id="contact" class="screen-section hub-contact"><div class="hub-wrap">
     <div class="hub-contact-grid"><div><p class="hub-eyebrow">Enquiries & partnerships</p><h2>Tell us what <em>you need.</em></h2><p>Discuss a solution, programme, or partnership with our team.</p><a class="button primary" href="{% url 'contact' %}">Contact us &rarr;</a></div><div><h3>{{ company.name }}</h3>{% include 'core/address.html' %}<p><a href="mailto:{{ company.email }}">{{ company.email }}</a></p><p><a href="tel:{{ company.phone_href }}">{{ company.phone }}</a><br><a href="tel:{{ company.alternative_phone_href }}">{{ company.alternative_phone }}</a><br><a href="{{ company.whatsapp_url }}">WhatsApp our team</a></p></div></div>
   </div></section>
@@ -70,4 +70,4 @@
 
 </main>
 {% endblock %}
-{% block extra_scripts %}<script src="{% static 'core/landing.js' %}?v=20270101-r2" defer></script>{% endblock %}
+{% block extra_scripts %}<script src="{% static 'core/landing.js' %}?v=20270101-r3" defer></script>{% endblock %}

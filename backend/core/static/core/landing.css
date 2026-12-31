@@ -156,3 +156,14 @@ html.screen-layout{scroll-padding-top:var(--site-header-height);scroll-snap-type
 
 .hub-home .hub-news{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:12px}.hub-home .hub-news article{scroll-snap-align:start}
 @media(max-width:760px){.hub-home .hub-news{grid-auto-columns:100%}}
+
+/* Natural page flow keeps chapters close together without clipping content. */
+html.screen-layout{scroll-snap-type:none}
+.hub-home .screen-section{min-height:0;padding-block:clamp(28px,4vw,52px)}
+.hub-home .hub-about .hub-lead{font-size:clamp(1.1rem,1.7vw,1.35rem)}
+.hub-home .hub-about p,.hub-home .hub-faq p{font-size:clamp(1rem,1.15vw,1.125rem)}
+.hub-home .programme-deck .programme-card>img{height:clamp(130px,20svh,210px)}
+.hub-home .programme-copy h3{font-size:clamp(1.1rem,1.5vw,1.3rem)}
+.hub-home .deck-controls{flex-wrap:wrap;gap:8px 12px}
+.hub-home .hub-section-nav>div{flex-wrap:wrap;gap:0 20px}
+@media(max-width:700px){.hub-home .screen-section{padding-block:28px}.hub-home #programmes{padding-block:20px}.hub-home .programme-deck .programme-card>img{height:clamp(110px,16svh,150px)}.hub-home .programme-copy h3{font-size:1.1rem}.hub-home .deck-controls{gap:8px}.hub-home .deck-controls button{padding-inline:8px}.hub-home .deck-controls .hub-text-link{font-size:.8rem}.hub-home .hub-section-nav a{font-size:.8rem}.hub-home .hub-about,.hub-home .hub-faq{gap:20px}}

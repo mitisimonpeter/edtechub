@@ -1,5 +1,9 @@
 /* Shared responsive safeguards; the existing corporate theme remains authoritative. */
 img{max-width:100%}
+/* Hide scrollbar tracks only; native wheel, touch and keyboard scrolling stay available. */
+html,body,.hub-home *{scrollbar-width:none;-ms-overflow-style:none}
+#homepage-programmes,.hub-home .hub-section-nav>div,.hub-home .hub-news{scrollbar-width:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar,.hub-home *::-webkit-scrollbar{display:none;width:0;height:0}
 main,section,article,aside,nav,form,figure{min-width:0}
 h1,h2,h3,p,a,dt,dd,strong{overflow-wrap:break-word}
 .company-brand{min-width:0}

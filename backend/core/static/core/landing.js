@@ -33,8 +33,8 @@
     pause.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
     if (paused || document.hidden || carousel.matches(':hover') || carousel.contains(document.activeElement)) return;
     const next = (current + 1) % slides.length;
-    preload = setTimeout(() => load(next), 4500);
-    timer = setTimeout(() => show(next), 6500);
+    preload = setTimeout(() => load(next), 13000);
+    timer = setTimeout(() => show(next), 15000);
   }
   async function show(index, announce = false) {
     clearTimers();
@@ -109,7 +109,33 @@
     if (card) { deck.scrollLeft = card.offsetLeft - cards[0].offsetLeft; card.closest('section').scrollIntoView({block:'start'}); }
   };
   window.addEventListener('hashchange',revealHash);
-  controls.hidden = false; update(); revealHash();
+  const play = controls.querySelector('[data-deck-pause]');
+  let deckPaused = reduced.matches || Boolean(navigator.connection && navigator.connection.saveData);
+  let deckTimer;
+  const scheduleDeck = () => {
+    clearTimeout(deckTimer);
+    play.textContent = deckPaused ? 'Play' : 'Pause';
+    play.setAttribute('aria-label', deckPaused ? 'Play programme carousel' : 'Pause programme carousel');
+    if (deckPaused || document.hidden || deck.closest('.programme-deck').matches(':hover') || deck.closest('.programme-deck').contains(document.activeElement)) return;
+    deckTimer = setTimeout(() => {
+      if (deck.scrollLeft + deck.clientWidth >= deck.scrollWidth - 5) deck.scrollTo({left:0,behavior:reduced.matches?'instant':'smooth'});
+      else move(1);
+      scheduleDeck();
+    },15000);
+  };
+  play.addEventListener('click',()=>{deckPaused=!deckPaused;scheduleDeck();});
+  ['mouseenter','mouseleave','focusin'].forEach(type=>deck.closest('.programme-deck').addEventListener(type,scheduleDeck));
+  deck.closest('.programme-deck').addEventListener('focusout',()=>setTimeout(scheduleDeck,0));
+  deck.addEventListener('pointerdown',scheduleDeck,{passive:true});
+  previous.addEventListener('click',scheduleDeck);next.addEventListener('click',scheduleDeck);
+  document.addEventListener('visibilitychange',scheduleDeck);
+  reduced.addEventListener('change',event=>{deckPaused=event.matches;scheduleDeck();});
+  controls.hidden = false; update(); revealHash(); scheduleDeck();
+  document.querySelectorAll('[data-news-step]').forEach(button=>button.addEventListener('click',()=>{
+    const news=document.querySelector('.hub-news');
+    news.scrollBy({left:Number(button.dataset.newsStep)*news.clientWidth,behavior:reduced.matches?'instant':'smooth'});
+  }));
+
   document.querySelectorAll('.hub-faq details').forEach(item => item.addEventListener('toggle',()=>{
     if(item.open) document.querySelectorAll('.hub-faq details').forEach(other => {if(other!==item) other.open=false;});
   }));
